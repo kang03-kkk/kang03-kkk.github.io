@@ -103,17 +103,27 @@
   @keyframes spin { to { transform: rotate(360deg); } }
   /* 크레딧 배달 중: 작은 사람이 코인까지 달려가요 */
   .adleft.credit .spin, .adleft.credit .prog { display: none; }
-  .adleft .track { display: none; position: relative; flex-basis: 100%; height: 64px; margin-top: 4px; }
+  .adleft .track { display: none; position: relative; flex-basis: 100%; height: 76px; margin-top: 4px; }
   .adleft.credit .track { display: block; }
-  .track::before { content: ''; position: absolute; left: 4px; right: 34px; bottom: 9px; border-bottom: 3px dashed rgba(25,31,40,.28); }
-  .track .done { position: absolute; left: 4px; bottom: 9px; height: 3px; background: var(--ink); border-radius: 99px; width: 0; transition: width 1s linear; }
-  .track .runner { position: absolute; bottom: 8px; left: 0; width: 40px; height: 52px; transform: translateX(-30%); transition: left 1s linear; }
+  .track .bar { position: absolute; left: 0; right: 30px; bottom: 10px; height: 14px; background: rgba(255,255,255,.55); border-radius: 99px; overflow: hidden; box-shadow: inset 0 0 0 2px rgba(25,31,40,.12); }
+  .track .done { display: block; height: 100%; width: 0; background: var(--ink); border-radius: 99px; transition: width 1s linear; }
+  .track .runner { position: absolute; bottom: 22px; left: 0; width: 40px; height: 52px; transform: translateX(-30%); transition: left 1s linear; }
   .track .runner svg { width: 40px; height: 52px; animation: bob .32s ease-in-out infinite alternate; overflow: visible; }
   .runner .legA { transform-origin: 20px 32px; animation: legs .32s ease-in-out infinite alternate; }
   .runner .legB { transform-origin: 20px 32px; animation: legs .32s ease-in-out infinite alternate-reverse; }
   .runner .armA { transform-origin: 20px 22px; animation: legs .32s ease-in-out infinite alternate-reverse; }
   .runner .armB { transform-origin: 20px 22px; animation: legs .32s ease-in-out infinite alternate; }
-  .track .coin { position: absolute; right: 0; bottom: 2px; font-size: 30px; line-height: 1; animation: coin 1s ease-in-out infinite; }
+  .track .coin { position: absolute; right: 0; bottom: 4px; font-size: 34px; line-height: 1; animation: coin 1s ease-in-out infinite; }
+  .track .plus { position: absolute; right: -2px; bottom: 44px; font-weight: 900; font-size: 22px; color: var(--ink); opacity: 0; pointer-events: none; }
+  .track .spark { position: absolute; right: 2px; bottom: 8px; font-size: 26px; opacity: 0; }
+  .track.eat .coin { animation: eat .55s ease-in forwards; }
+  .track.eat .plus { animation: plusUp 1.4s ease-out forwards; }
+  .track.eat .spark { animation: spark .8s ease-out forwards; }
+  .track.eat .runner svg { animation: hop .5s ease-out 2; }
+  @keyframes eat { 0% { transform: scale(1); } 35% { transform: scale(1.35); } 100% { transform: scale(0) rotate(40deg); opacity: 0; } }
+  @keyframes plusUp { 0% { opacity: 0; transform: translateY(8px); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-34px); } }
+  @keyframes spark { 0% { opacity: 0; transform: scale(.4); } 30% { opacity: 1; transform: scale(1.3); } 100% { opacity: 0; transform: scale(1.8); } }
+  @keyframes hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
   .track .sweat { position: absolute; left: -8px; top: 6px; font-size: 14px; opacity: .8; }
   @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-4px); } }
   @keyframes legs { from { transform: rotate(-28deg); } to { transform: rotate(28deg); } }
@@ -424,7 +434,7 @@
           <span class="muted" id="statusSub">아래 버튼을 눌러 시작해 주세요</span>
         </div>
       </div>
-      <div class="adleft" id="adLeft" role="timer" aria-live="off"><span id="adLeftLabel">광고 남은 시간</span><b id="adLeftTime">0:30</b><span class="spin" aria-hidden="true"></span><div class="prog"><i id="adProg"></i></div><div class="track" aria-hidden="true"><i class="done" id="adDone"></i><div class="runner" id="adRunner"><span class="sweat">💨</span><svg viewBox="0 0 40 52"><g stroke="#191F28" stroke-width="4" stroke-linecap="round" fill="none"><line class="legA" x1="20" y1="32" x2="20" y2="46"/><line class="legB" x1="20" y1="32" x2="20" y2="46"/><line class="armA" x1="20" y1="22" x2="20" y2="32"/><line class="armB" x1="20" y1="22" x2="20" y2="32"/><line x1="20" y1="20" x2="20" y2="33"/></g><circle cx="20" cy="12" r="8.5" fill="#fff" stroke="#191F28" stroke-width="3.5"/><circle cx="17.3" cy="11.5" r="1.3" fill="#191F28"/><circle cx="23" cy="11.5" r="1.3" fill="#191F28"/><path d="M17.5 15 q2.5 2.4 5 0" stroke="#191F28" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="14.6" cy="14.6" r="1.6" fill="#FFAA96"/><circle cx="25.6" cy="14.6" r="1.6" fill="#FFAA96"/></svg></div><span class="coin">🪙</span></div></div>
+      <div class="adleft" id="adLeft" role="timer" aria-live="off"><span id="adLeftLabel">광고 남은 시간</span><b id="adLeftTime">0:30</b><span class="spin" aria-hidden="true"></span><div class="prog"><i id="adProg"></i></div><div class="track" id="adTrack" aria-hidden="true"><div class="bar"><i class="done" id="adDone"></i></div><div class="runner" id="adRunner"><span class="sweat">💨</span><svg viewBox="0 0 40 52"><g stroke="#191F28" stroke-width="4" stroke-linecap="round" fill="none"><line class="legA" x1="20" y1="32" x2="20" y2="46"/><line class="legB" x1="20" y1="32" x2="20" y2="46"/><line class="armA" x1="20" y1="22" x2="20" y2="32"/><line class="armB" x1="20" y1="22" x2="20" y2="32"/><line x1="20" y1="20" x2="20" y2="33"/></g><circle cx="20" cy="12" r="8.5" fill="#fff" stroke="#191F28" stroke-width="3.5"/><circle cx="17.3" cy="11.5" r="1.3" fill="#191F28"/><circle cx="23" cy="11.5" r="1.3" fill="#191F28"/><path d="M17.5 15 q2.5 2.4 5 0" stroke="#191F28" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="14.6" cy="14.6" r="1.6" fill="#FFAA96"/><circle cx="25.6" cy="14.6" r="1.6" fill="#FFAA96"/></svg></div><span class="coin">🪙</span><span class="spark">✨</span><span class="plus" id="adPlus">+300</span></div></div>
       <div class="stack" style="margin-top:16px" id="nowBtns">
         <button class="btn block" id="startBtn" onclick="startSensing()">시작하기</button>
         <button class="btn block" id="guideBtn" style="display:none" onclick="openStandGuide(onAirAt())">안전하게 일어나는 법</button>
@@ -1231,6 +1241,7 @@ function onStood(t, ts, how, h) {
   toast(msg, 6000); speak(msg); renderStatus(); renderHome();
   if (document.hidden) notify('일어나셨어요!', first ? '크레딧이 곧 도착해요 🏃' : `오늘 ${n}번 일어나셨어요`);
 }
+let eatUntil = 0;
 const CREDIT_DELAY = 30000; // 움직임을 알아본 뒤 크레딧을 주기까지 (30초)
 // 기다리는 중인 크레딧 (가장 먼저 들어올 것)
 function waitingCredit() {
@@ -1249,7 +1260,9 @@ function grantDue() {
   }));
   if (!got) return;
   save();
-  celebrate(got);
+  // 사람이 코인에 도착하면 코인을 먹고(1.4초) 크레딧 지급 축하
+  eatUntil = Date.now() + 1500; $('adPlus').textContent = '+' + fmt(got); renderStatus();
+  setTimeout(() => { renderStatus(); celebrate(got); }, 1300);
   const msg = `짜잔! ${fmt(got)}크레딧 도착했어요 🎉`;
   toast(`${msg} (내 크레딧 ${fmt(S.points)})`, 6000); speak(msg);
   try { const ch = native('NotifyChannel'); if (ch) ch.postMessage('{}'); else if (navigator.vibrate) navigator.vibrate(300); } catch (e) {}
@@ -1727,11 +1740,13 @@ function adEnd(b, now = Date.now()) {
 const mmss = ms => { const t = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(t / 60)}:${pad(t % 60)}`; };
 function renderAdLeft(b, live) {
   const box = $('adLeft'), w = S && waitingCredit();
-  if (w) {
-    const pct = Math.min(100, Math.max(0, 100 - (w.crAt - Date.now()) / CREDIT_DELAY * 100));
+  const eating = Date.now() < eatUntil;
+  if (w || eating) {
+    const pct = eating ? 100 : Math.min(100, Math.max(0, 100 - (w.crAt - Date.now()) / CREDIT_DELAY * 100));
     box.className = 'adleft show credit';
-    $('adLeftLabel').textContent = pct < 30 ? '크레딧 배달 출발! 🏃' : pct < 60 ? '영차영차, 달려가는 중이에요~' : pct < 90 ? '거의 다 왔어요! 조금만요 😊' : '도착! 두근두근 🎉';
-    $('adRunner').style.left = `calc(${pct * 0.86}%)`; $('adDone').style.width = `calc(${pct * 0.86}%)`;
+    $('adTrack').classList.toggle('eat', eating);
+    $('adLeftLabel').textContent = eating ? '냠! 크레딧 획득 🎉' : '크레딧을 향해 열심히 뛰어가는 중!';
+    $('adRunner').style.left = `calc(${pct}% - ${pct / 100 * 58}px)`; $('adDone').style.width = pct + '%';
     return;
   }
   if (live && b && b.t !== 'demo') { box.className = 'adleft show'; $('adLeftLabel').textContent = '광고 남은 시간'; $('adLeftTime').textContent = mmss(adEnd(b) - Date.now()); return; }
