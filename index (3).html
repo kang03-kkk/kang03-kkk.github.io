@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFC21A">
+<title>Seniup 앱 받기</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&display=swap">
+<style>
+  :root { --sun:#FFC21A; --ink:#191F28; --sub:#4E5968; --bg:#F2F4F6; --card:#fff; --soft:#FFF5D1; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:500 17px/1.6 "Noto Sans KR", -apple-system, "Apple SD Gothic Neo", sans-serif; word-break:keep-all; }
+  .top { background:var(--sun); padding:44px 22px 56px; text-align:center; }
+  .top svg { height:46px; width:auto; color:var(--ink); }
+  .top h1 { font-size:26px; line-height:1.35; margin:22px 0 8px; font-weight:900; letter-spacing:-.02em; }
+  .top p { margin:0; font-weight:700; color:#3a3200; }
+  main { max-width:480px; margin:-28px auto 0; padding:0 16px 40px; }
+  .card { background:var(--card); border-radius:24px; padding:24px 22px; margin-bottom:14px; }
+  .card h2 { font-size:19px; margin:0 0 6px; font-weight:900; }
+  .card .muted { color:var(--sub); font-size:15px; margin:0 0 16px; }
+  .btn { display:flex; align-items:center; justify-content:center; gap:10px; min-height:62px; border-radius:16px; font-size:18px; font-weight:900; text-decoration:none; background:var(--ink); color:#fff; }
+  .btn.alt { background:var(--bg); color:var(--ink); }
+  .btn svg { width:24px; height:24px; }
+  .card.pick { outline:3px solid var(--sun); }
+  .tag { display:none; font-size:13px; font-weight:900; background:var(--sun); color:var(--ink); border-radius:99px; padding:2px 10px; margin-left:6px; vertical-align:2px; }
+  .card.pick .tag { display:inline-block; }
+  ol { margin:16px 0 0; padding-left:1.3em; color:var(--sub); font-size:15px; }
+  ol li { margin-bottom:6px; } ol b { color:var(--ink); }
+  .note { background:var(--soft); border-radius:16px; padding:14px 16px; font-size:15px; }
+  footer { text-align:center; color:var(--sub); font-size:13px; padding:8px 16px 32px; }
+</style>
+</head>
+<body>
+<div class="top">
+  <svg viewBox="-2 18 298 92" role="img" aria-label="Seniup"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M42 37 C38 31 31 28 24 28 C14 28 7 34 7 43 C7 53 15 57 24 60 C33 63 41 67 41 77 C41 86 34 92 24 92 C16 92 9 89 6 83"/><g transform="translate(-4 0)"><path d="M67 74 H103 A18 18 0 1 0 98 87"/></g><g transform="translate(-8 0)"><path d="M128 92 V56 M128 72 C128 61 135 56 145 56 C155 56 161 62 161 72 V92"/></g><g transform="translate(-12 0)"><path d="M186 56 V92"/></g><g transform="translate(-19 0)"><path d="M214 28 V72 C214 85 221 92 232 92 C243 92 250 85 250 72 M250 28 V92"/></g></g><circle cx="174" cy="29" r="9" fill="currentColor"/><g transform="translate(-34 0)"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M286 28 V70"/><path d="M286 37 C290 31 296 28 303 28 C313 28 320 34 320 43 C320 52 313 58 303 58 C296 58 290 55 286 50"/></g><circle cx="286" cy="91" r="9" fill="#fff"/></g></svg>
+  <h1>광고 시간을,<br>어르신이 일어나는 시간으로</h1>
+  <p>TV 광고가 나올 때 휴대폰을 들고 일어나면 크레딧이 쌓여요</p>
+</div>
+
+<main>
+  <section class="card" id="android">
+    <h2>갤럭시 · 안드로이드<span class="tag">내 휴대폰</span></h2>
+    <p class="muted">설치 파일을 받아 바로 설치해요 (버전 1.2 · 약 100KB)</p>
+    <a class="btn" href="Seniup.apk" download="Seniup.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>앱 다운로드</a>
+    <ol>
+      <li>받은 <b>Seniup.apk</b>를 눌러요.</li>
+      <li>"출처를 알 수 없는 앱" 창이 뜨면 <b>설정 → 이 출처 허용</b>을 켜요.</li>
+      <li><b>설치</b>를 눌러요. 플레이 프로텍트 경고가 뜨면 <b>세부정보 → 무시하고 설치</b>를 눌러요.</li>
+    </ol>
+  </section>
+
+  <section class="card" id="ios">
+    <h2>아이폰<span class="tag">내 휴대폰</span></h2>
+    <p class="muted">아이폰은 설치 파일 대신 홈 화면에 추가해서 써요</p>
+    <a class="btn alt" href="app/">앱 열기</a>
+    <ol>
+      <li><b>사파리</b>에서 위 버튼으로 앱을 열어요.</li>
+      <li>아래 <b>공유 버튼</b> → <b>홈 화면에 추가</b>를 눌러요.</li>
+      <li>홈 화면의 Seniup으로 열고, 시작할 때 <b>동작 센서 허용</b>을 눌러요.</li>
+    </ol>
+  </section>
+
+  <div class="note">발표 시연은 앱 홈의 <b>“지금 광고 시간처럼 시연하기”</b>를 누르고, 30초 안에 휴대폰을 들고 천천히 일어나 보세요. 30초 뒤 크레딧이 들어와요.</div>
+</main>
+
+<footer>가천대학교 운동재활학과 P-실무 프로젝트 · 시연용 앱이에요. 병을 치료하는 의료 서비스가 아니에요.</footer>
+
+<script>
+{
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const android = /Android/.test(ua);
+  if (ios) { document.getElementById('ios').classList.add('pick'); document.querySelector('main').prepend(document.getElementById('ios')); }
+  else if (android) document.getElementById('android').classList.add('pick');
+}
+</script>
+</body>
+</html>

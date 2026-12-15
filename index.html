@@ -1,0 +1,2337 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ec">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Seniup">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Seniup · 광고 시간에 일어나면 쌓이는 크레딧</title>
+<meta name="claude:search" content="SeniUP은 TV를 오래 보는 어르신이 광고 시간에 휴대폰을 들고 일어나면 크레딧이 쌓이는 시니어용 앱 시연 화면입니다. 하루 한 번 일어나면 300크레딧, 1만 크레딧은 운동 티켓 1장, 티켓 10장이 모이면 운동재활학과 학생이 1시간 단체 운동 수업을 진행합니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  /* ============================================================
+     Seniup — 토스 스타일 UI (밝은 회색 바탕 + 흰 카드 + 노란 포인트)
+     시니어 기준은 그대로: 기본 글씨 20px, 본문 대비 7:1 이상, 누르는 곳 56px 이상
+     ============================================================ */
+  :root {
+    --bg: #f2f4f6;
+    --card: #ffffff; --card2: #f2f4f6; --card3: #e8ebed;
+    --ink: #191f28;      /* 본문 */
+    --sub: #4e5968;      /* 보조 글씨 (흰 바탕 대비 7:1 이상) */
+    --faint: #8b95a1;
+    --line: #e5e8eb;
+    --edge: #d1d6db;
+    --brand: #ffc21a;    /* 노란색 포인트 */
+    --brand-press: #f2b200;
+    --brand-edge: #f2b200;
+    --on-brand: #191f28;
+    --accent: #8a5a00;   /* 노란 계열 강조 글씨 */
+    --soft: #fff5d1;
+    --warn: #d22030; --warn-soft: #ffeef0;
+    --shadow: none;
+    --d0: #e5e8eb; --d1: #ffe08a; --d2: #ffc21a; --d3: #8a5a00;
+    --fs: 20px;
+    --r: 24px;
+    --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  }
+  body.dark {
+    --bg: #101013; --card: #1d1d22; --card2: #2c2c35; --card3: #3a3a45;
+    --ink: #f2f4f6; --sub: #b0b8c1; --faint: #8b95a1; --line: #2c2c35; --edge: #4e5968;
+    --accent: #ffd257; --soft: #3a3117; --warn: #ff7a85; --warn-soft: #3a1c20;
+    --d0: #2c2c35; --d1: #6b5520; --d2: #c99a14; --d3: #ffd257;
+  }
+  body.fs-big { --fs: 23px; }
+  body.fs-huge { --fs: 26px; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; }
+  body { background: var(--bg); font-family: var(--font); color: var(--ink); font-size: var(--fs); font-weight: 500; line-height: 1.55; letter-spacing: -.01em; word-break: keep-all; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; }
+  b, strong { font-weight: 700; }
+  button, input { font-family: inherit; font-weight: inherit; letter-spacing: inherit; }
+  button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .app { max-width: 480px; min-height: 100vh; margin: 0 auto; background: var(--bg); position: relative; padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+
+  header { position: sticky; top: 0; z-index: 10; background: var(--bg); padding: 10px 12px 10px 22px; display: flex; align-items: center; gap: 4px; min-height: 68px; }
+  header h1 { font-size: 1.15em; margin: 0; flex: 1; font-weight: 700; letter-spacing: -.02em; }
+  header h1 svg.wm { height: 1.05em; }
+  .hbtn { border: 0; background: none; border-radius: 14px; min-height: 52px; padding: 0 12px; font-size: .9em; font-weight: 600; cursor: pointer; color: var(--sub); display: flex; align-items: center; gap: 6px; }
+  .hbtn:active { background: var(--card3); }
+  .hbtn svg { width: 26px; height: 26px; }
+  #backBtn { display: none; padding-left: 4px; margin-left: -14px; color: var(--ink); }
+
+  .screen { display: none; padding: 2px 14px 16px; }
+  .screen.active { display: block; }
+  .card { background: var(--card); border-radius: var(--r); padding: 24px 22px; margin-bottom: 12px; border: 0; }
+  .card h2 { font-size: 1.05em; margin: 0 0 14px; font-weight: 700; letter-spacing: -.02em; }
+  .muted { color: var(--sub); font-size: .88em; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 16px; min-height: 60px; padding: 12px 20px; font-size: 1em; font-weight: 700; cursor: pointer; background: var(--brand); color: var(--on-brand); text-decoration: none; text-align: center; transition: background .15s, transform .1s; }
+  .btn:active:not(:disabled) { background: var(--brand-press); transform: scale(.985); }
+  .btn.ghost, .btn.line { background: var(--card2); color: var(--ink); }
+  .btn.ghost:active:not(:disabled), .btn.line:active:not(:disabled) { background: var(--card3); }
+  .btn.coin { background: var(--brand); color: var(--on-brand); }
+  .btn.dark { background: var(--ink); color: var(--card); }
+  .btn.block { width: 100%; }
+  .btn:disabled { background: var(--card2); color: var(--faint); cursor: default; }
+  .stack > * + * { margin-top: 10px; }
+  .between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+  /* 감지 상태 */
+  .status { display: flex; align-items: center; gap: 14px; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--edge); flex: none; margin: 0 4px; }
+  .dot.on { background: var(--brand); animation: pulseG 1.8s infinite; }
+  .dot.move { background: var(--ink); animation: pulseY .8s infinite; }
+  @keyframes pulseG { 0% { box-shadow: 0 0 0 0 rgba(255,194,26,.55); } 70%,100% { box-shadow: 0 0 0 12px rgba(255,194,26,0); } }
+  @keyframes pulseY { 0% { box-shadow: 0 0 0 0 rgba(25,31,40,.3); } 70%,100% { box-shadow: 0 0 0 12px rgba(25,31,40,0); } }
+  .status b { font-size: 1.1em; display: block; line-height: 1.35; letter-spacing: -.02em; }
+  .adleft { display: none; margin-top: 16px; background: var(--soft); border-radius: 16px; padding: 14px 18px; align-items: center; justify-content: space-between; gap: 10px; }
+  .adleft.show { display: flex; }
+  .adleft span { font-weight: 600; color: var(--ink); }
+  .adleft b { font-size: 1.9em; font-weight: 800; letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .adleft.credit { background: var(--brand); }
+  .meter { height: 10px; background: var(--card2); border-radius: 99px; overflow: hidden; }
+  .meter i { display: block; height: 100%; width: 0; background: var(--brand); border-radius: 99px; transition: width .4s cubic-bezier(.2,.8,.2,1); }
+  .meter-label { display: flex; justify-content: space-between; font-size: .85em; color: var(--sub); margin: 14px 0 4px; }
+
+  details.fold > summary { list-style: none; cursor: pointer; font-weight: 600; color: var(--sub); padding: 16px 0 2px; display: flex; justify-content: space-between; }
+  details.fold > summary::-webkit-details-marker { display: none; }
+  details.fold > summary::after { content: '›'; transform: rotate(90deg); font-size: 1.2em; line-height: 1; color: var(--faint); }
+  details.fold[open] > summary::after { transform: rotate(-90deg); }
+  details.card.fold > summary { padding-top: 0; color: var(--ink); font-weight: 700; }
+  .bcnext.big { font-size: 1.3em; font-weight: 700; letter-spacing: -.02em; line-height: 1.4; }
+
+  /* 홈 요약 카드 */
+  .hero { background: var(--card); color: var(--ink); text-align: left; width: 100%; font-size: 1em; }
+  .hero .label { font-size: .9em; font-weight: 600; color: var(--sub); }
+  .hero .big { font-size: 2.6em; font-weight: 800; line-height: 1.15; margin: 4px 0 18px; letter-spacing: -.03em; }
+  .hero .goal { margin-top: 4px; }
+  .hero .goal .between { color: var(--sub); }
+  .hero .goal b { color: var(--ink); }
+  .mypts { display: flex; align-items: center; gap: 10px; width: calc(100% + 16px); margin: 18px -8px -8px; padding: 14px 8px; border: 0; border-radius: 16px; background: none; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; border-top: 1px solid var(--line); border-top-left-radius: 0; border-top-right-radius: 0; }
+  .mypts:active { background: var(--card2); }
+  .mypts b { margin-left: auto; font-size: 1.15em; } .mypts .go { font-size: 1.3em; color: var(--faint); }
+
+  .collect { width: 100%; border: 0; background: var(--card); color: var(--ink); border-radius: var(--r); padding: 18px 20px; cursor: pointer; display: flex; align-items: center; gap: 14px; text-align: left; font-size: 1em; margin-bottom: 12px; }
+  .collect .c { font-size: 2em; line-height: 1; }
+  .collect b { display: block; font-size: 1.15em; }
+  .collect.ready { background: var(--brand); color: var(--on-brand); }
+  .collect.ready b, .collect.ready .muted { color: var(--on-brand); }
+  .collect:disabled { background: var(--card2); cursor: default; }
+  .collect:disabled b { color: var(--faint); }
+  @media (prefers-reduced-motion: reduce) { .dot.on, .dot.move { animation: none; } }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .duo .collect { margin: 0; flex-direction: column; text-align: center; gap: 6px; padding: 16px 10px; }
+  .capnote { background: var(--soft); color: var(--ink); border-radius: 16px; padding: 14px 16px; font-weight: 600; margin-bottom: 12px; display: none; }
+
+  .blocks { display: grid; gap: 12px; }
+  .tblock { display: grid; grid-template-columns: 4.4em 1fr 4.8em; align-items: center; gap: 10px; }
+  .tblock span { font-weight: 600; }
+  .tblock b { text-align: right; }
+
+  /* 하루 그래프 */
+  .daynav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap: 8px; }
+  .daynav button { min-width: 64px; min-height: 52px; border-radius: 14px; border: 0; background: var(--card2); font-size: .88em; font-weight: 600; cursor: pointer; color: var(--ink); }
+  .daynav button:disabled { opacity: .35; }
+  .daynav b { font-size: 1.1em; }
+  .donut-wrap { position: relative; width: 100%; max-width: 340px; margin: 0 auto; }
+  .donut-wrap svg { width: 100%; height: auto; display: block; }
+  .donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; text-align: center; padding: 0 28%; }
+  .donut-center b { font-size: 1.4em; line-height: 1.25; letter-spacing: -.02em; }
+  .donut-center .muted { font-size: .78em; }
+  .seg { cursor: pointer; stroke: var(--card); stroke-width: 2; }
+  .seg.sel { stroke: var(--ink); stroke-width: 3; }
+  .legend { display: flex; align-items: center; justify-content: center; gap: 5px; font-size: .8em; color: var(--sub); margin-top: 10px; }
+  .legend i { width: 20px; height: 10px; border-radius: 99px; display: inline-block; }
+  .detail { text-align: center; margin-top: 14px; padding: 14px; border-radius: 16px; background: var(--card2); font-weight: 600; font-size: .92em; }
+  .hours { list-style: none; margin: 0; padding: 0; }
+  .hours li { display: grid; grid-template-columns: 4.8em 1fr 6.6em; align-items: center; gap: 10px; padding: 10px 0; }
+  .hours li b { text-align: right; white-space: nowrap; font-weight: 600; }
+  .summary { display: grid; grid-template-columns: 1fr; gap: 0; }
+  .summary span { display: flex; justify-content: space-between; align-items: center; color: var(--sub); padding: 10px 0; }
+  .summary b { color: var(--ink); text-align: right; }
+
+  /* 크레딧 */
+  .wallet .label { color: var(--sub); font-size: .9em; font-weight: 600; }
+  .wallet .big { font-size: 2.6em; font-weight: 800; line-height: 1.2; letter-spacing: -.03em; margin: 2px 0 14px; }
+  .wallet .big::after { content: ' 크레딧'; font-size: .45em; font-weight: 700; color: var(--sub); letter-spacing: 0; }
+  .wallet .between { color: var(--sub); }
+  .wallet .between b { color: var(--ink); }
+  .wallet .local { margin: 18px 0 16px; background: var(--card2); border-radius: 16px; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .wallet .local .label { font-size: .88em; color: var(--ink); }
+  .wallet .local b { font-size: 1.3em; white-space: nowrap; }
+  .guide { margin: 4px 0 14px; padding-left: 0; list-style: none; counter-reset: g; font-size: 1em; line-height: 1.55; }
+  .guide li { counter-increment: g; position: relative; padding-left: 2.2em; margin-bottom: 14px; }
+  .guide li::before { content: counter(g); position: absolute; left: 0; top: .1em; width: 1.5em; height: 1.5em; border-radius: 50%; background: var(--soft); color: var(--accent); font-weight: 700; font-size: .85em; display: flex; align-items: center; justify-content: center; }
+  .rule { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; }
+  .rule b { color: var(--accent); font-size: 1.15em; }
+  .ledger { list-style: none; margin: 0; padding: 0; }
+  .ledger li { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; gap: 10px; }
+  .plus { color: var(--accent); font-weight: 700; white-space: nowrap; }
+  .minus { color: var(--sub); font-weight: 700; white-space: nowrap; }
+  .bars { display: flex; align-items: flex-end; gap: 8px; height: 160px; margin-top: 8px; }
+  .bars div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; font-size: .8em; color: var(--sub); gap: 4px; }
+  .bars i { width: 100%; max-width: 28px; background: var(--card3); border-radius: 8px; min-height: 4px; }
+  .bars div.today i { background: var(--brand); }
+  .bars div.today { color: var(--ink); font-weight: 700; }
+
+  .search { width: 100%; min-height: 58px; padding: 0 18px; border: 0; border-radius: 16px; font-size: 1em; margin-bottom: 12px; background: var(--card2); color: var(--ink); }
+  .search::placeholder, .tel::placeholder, .login .phone::placeholder { color: var(--faint); font-weight: 500; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .chip { border: 0; background: var(--card2); border-radius: 99px; min-height: 48px; padding: 0 18px; font-size: .92em; cursor: pointer; color: var(--ink); font-weight: 600; }
+  .chip.on { background: var(--ink); color: var(--card); }
+  .shop { padding: 14px 0; }
+  .shop .top { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+  .shop .ic { width: 52px; height: 52px; border-radius: 16px; background: var(--card2); display: flex; align-items: center; justify-content: center; font-size: 26px; flex: none; }
+  .shop b { display: block; font-size: 1.05em; }
+  .tag { font-size: .78em; background: var(--soft); color: var(--accent); padding: 2px 10px; border-radius: 8px; font-weight: 700; vertical-align: middle; }
+
+  /* 광고 시간 */
+  #bcList li, #schedList li { align-items: center; }
+  #bcList li.onair { background: var(--soft); border-radius: 16px; padding: 12px 14px; margin: 4px -14px; }
+  .onair-tag { color: var(--on-brand); background: var(--brand); border-radius: 8px; padding: 4px 10px; white-space: nowrap; font-size: .9em; }
+  .bcnext { margin: 10px 0 0; font-weight: 700; }
+
+  /* 설정 */
+  .set { padding: 16px 0; }
+  .set + .set { border-top: 1px solid var(--line); }
+  .set > b { display: block; font-size: 1em; margin-bottom: 4px; }
+  .set > .muted { display: block; margin-bottom: 10px; }
+  .set > b + .opts, .set > b + .btn, .set > b + .tel { margin-top: 10px; }
+  .opts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; background: var(--card2); border-radius: 16px; padding: 4px; }
+  .opts button { min-height: 54px; padding: 4px; line-height: 1.3; border: 0; background: none; border-radius: 12px; font-size: .92em; cursor: pointer; color: var(--sub); font-weight: 600; }
+  .opts button.on { background: var(--card); color: var(--ink); font-weight: 700; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+  body.dark .opts button.on { background: var(--card3); }
+  .tel { width: 100%; min-height: 58px; padding: 0 18px; border: 0; border-radius: 16px; font-size: 1.05em; background: var(--card2); color: var(--ink); }
+
+  /* 하단 탭 */
+  nav.tabbar { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: var(--card); border-top: 1px solid var(--line); border-radius: 20px 20px 0 0; display: flex; padding: 6px 10px calc(6px + env(safe-area-inset-bottom)); z-index: 20; }
+  nav.tabbar button { flex: 1; border: 0; background: none; min-height: 70px; font-size: .78em; color: var(--faint); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 16px; font-weight: 600; }
+  nav.tabbar button svg { width: 30px; height: 30px; }
+  nav.tabbar button.on { color: var(--ink); font-weight: 700; }
+  nav.tabbar button.on svg .fillon { fill: var(--brand); }
+
+  /* 알림 · 바텀시트 */
+  .toast { position: fixed; left: 50%; bottom: calc(100px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px); opacity: 0; visibility: hidden; background: rgba(25,31,40,.94); color: #fff; padding: 16px 20px; border-radius: 16px; z-index: 60; transition: transform .25s, opacity .25s, visibility .25s; width: calc(100% - 28px); max-width: 452px; font-weight: 600; font-size: .92em; cursor: pointer; }
+  .toast.show { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: none; align-items: flex-end; justify-content: center; z-index: 40; }
+  .modal-bg.show { display: flex; }
+  .modal { background: var(--card); color: var(--ink); width: 100%; max-width: 480px; border-radius: 28px 28px 0 0; padding: 30px 22px calc(20px + env(safe-area-inset-bottom)); max-height: 92vh; overflow-y: auto; position: relative; animation: sheet .28s cubic-bezier(.2,.8,.2,1); }
+  .modal::before { content: ''; position: absolute; top: 10px; left: 50%; width: 40px; height: 5px; margin-left: -20px; border-radius: 99px; background: var(--card3); }
+  @keyframes sheet { from { transform: translateY(40px); opacity: .6; } to { transform: none; opacity: 1; } }
+  .modal h3 { margin: 0 0 8px; font-size: 1.3em; font-weight: 700; letter-spacing: -.02em; line-height: 1.4; }
+  .stepper { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 22px 0; }
+  .stepper button { width: 60px; height: 60px; border-radius: 50%; border: 0; background: var(--card2); font-size: 28px; cursor: pointer; color: var(--ink); }
+  .stepper b { font-size: 1.8em; min-width: 4em; text-align: center; letter-spacing: -.02em; }
+  .notice { background: var(--warn-soft); color: var(--ink); border-radius: 16px; padding: 14px 16px; font-size: .9em; margin-bottom: 16px; font-weight: 600; }
+  .notice b { color: var(--warn); }
+
+  /* 안전 안내 · 동의 */
+  .safe h4 { margin: 22px 0 10px; font-size: 1em; font-weight: 700; }
+  .reflist { list-style: none; margin: 0; padding: 0; }
+  .reflist li { background: var(--card2); border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; line-height: 1.5; }
+  .reflist li small { display: block; color: var(--sub); font-size: .78em; margin-top: 2px; }
+  .stopbox { background: var(--warn-soft); border-radius: 18px; padding: 18px; margin: 22px 0 6px; }
+  .stopbox h4 { margin: 0 0 8px; color: var(--warn); }
+  .stopbox ul { margin: 0 0 12px; padding-left: 1.2em; }
+  .stopbox p { margin: 0 0 8px; line-height: 1.55; }
+  .btn.warn { background: var(--warn); color: #fff; }
+  /* 처음 안내 */
+  .onb { text-align: center; padding-top: 34px; }
+  .onb .pic { font-size: 64px; line-height: 1; width: 120px; height: 120px; margin: 10px auto 20px; border-radius: 50%; background: var(--soft); display: flex; align-items: center; justify-content: center; }
+  .onb h3 { font-size: 1.4em; }
+  .onb p { margin: 0 0 20px; color: var(--sub); }
+  .dots { display: flex; justify-content: center; gap: 6px; margin: 4px 0 20px; }
+  .dots i { width: 8px; height: 8px; border-radius: 99px; background: var(--card3); transition: width .2s; }
+  .dots i.on { background: var(--ink); width: 22px; }
+
+  /* 크레딧 축하 */
+  .celebrate { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; z-index: 70; background: rgba(0,0,0,.35); pointer-events: none; }
+  .celebrate.show { display: flex; }
+  .celebrate div { background: var(--card); color: var(--ink); border-radius: 28px; padding: 30px 44px; text-align: center; font-weight: 800; font-size: 1.6em; animation: pop .45s cubic-bezier(.2,1.4,.4,1); letter-spacing: -.02em; }
+  .celebrate div span { font-size: 1.8em; display: block; line-height: 1.1; margin-bottom: 8px; }
+  .celebrate div em { color: var(--accent); }
+  @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  /* TV 모드 */
+  .tv { position: fixed; inset: 0; background: #000; color: #f2f4f6; z-index: 80; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; gap: 14px; }
+  .tv.show { display: flex; }
+  .tv .clock { font-size: 4.4em; font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+  .tv .date { font-size: 1.05em; color: #b0b8c1; }
+  .tv .state { font-size: 1.25em; font-weight: 700; display: flex; align-items: center; gap: 10px; margin-top: 18px; }
+  .tv .today { font-size: 1.1em; color: #d1d6db; }
+  .tv .today b { color: #ffd257; }
+  .tv .btn { margin-top: 26px; min-width: 220px; background: #2c2c35; color: #f2f4f6; }
+
+  /* 로그인 · 편집자 */
+  body.locked .app, body.locked nav.tabbar { display: none; }
+  body.editor nav.tabbar, body.editor #setBtn, body.editor #backBtn { display: none !important; }
+  body.editor .screen:not(#s-editor) { display: none !important; }
+  body.editor #s-editor { display: block; }
+  .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .kpis div { background: var(--card2); border-radius: 16px; padding: 14px; }
+  .kpis span { display: block; font-size: .78em; color: var(--sub); }
+  .kpis b { font-size: 1.45em; letter-spacing: -.02em; }
+  .dtable { width: 100%; border-collapse: collapse; font-size: .82em; }
+  .dtable th, .dtable td { padding: 10px 4px; border-bottom: 1px solid var(--line); text-align: right; }
+  .dtable th:first-child, .dtable td:first-child { text-align: left; }
+  .dtable th { color: var(--faint); font-weight: 600; white-space: nowrap; }
+  .dtable td { white-space: nowrap; }
+  .dtable td small { white-space: normal; }
+  .dtable.click tr:not(:first-child) { cursor: pointer; }
+  .dtable.click th { cursor: pointer; text-decoration: underline dotted; }
+  .up { color: #1b8a4a; font-size: .7em; font-weight: 700; } .down { color: var(--warn); font-size: .7em; font-weight: 700; }
+  #edDays.many div { flex: 0 0 18px; } #edDays.many { gap: 3px; min-width: max-content; }
+  .pbar { display: inline-block; height: 8px; background: var(--brand); border-radius: 4px; vertical-align: middle; margin-right: 4px; }
+  textarea.paste { width: 100%; min-height: 110px; font: inherit; font-size: .8em; padding: 12px; border: 0; border-radius: 16px; background: var(--card2); color: var(--ink); box-sizing: border-box; }
+  .login { display: none; flex-direction: column; min-height: 100vh; max-width: 480px; margin: 0 auto; background: var(--card); padding: 48px 22px calc(24px + env(safe-area-inset-bottom)); }
+  body.locked { background: var(--card); }
+  body.locked .login { display: flex; }
+  .login .logo { font-size: 1.6em; font-weight: 800; line-height: 1.2; color: var(--ink); }
+  :root { --logo-dot: #ffc21a; }
+  svg.wm { display: block; height: 1.15em; width: auto; overflow: visible; }
+  .login .logo svg.wm { height: 1.1em; margin: 0 0 .3em; }
+  .login h2 { font-size: 1.55em; line-height: 1.4; margin: 36px 0 8px; font-weight: 700; letter-spacing: -.03em; }
+  .login .field { display: flex; justify-content: space-between; font-weight: 600; color: var(--sub); font-size: .88em; margin: 28px 0 8px; }
+  .login .phone { width: 100%; min-height: 64px; font-size: 1.4em; font-weight: 700; letter-spacing: .02em; padding: 0 4px; border: 0; border-bottom: 2px solid var(--edge); border-radius: 0; background: none; color: var(--ink); }
+  .login .phone:focus { border-bottom-color: var(--brand); outline: none; }
+  .agree { display: flex; gap: 12px; align-items: flex-start; margin: 18px 0 18px; background: var(--card2); border-radius: 16px; padding: 16px; cursor: pointer; }
+  .agree input { width: 28px; height: 28px; accent-color: var(--brand); flex: none; margin: 0; }
+  .agree b { font-weight: 600; font-size: .95em; }
+  .login #sendBtn, .login #verifyBtn { margin-top: auto; }
+  .otp { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .otp .box { height: 80px; border: 0; border-radius: 16px; background: var(--card2); color: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 2em; font-weight: 800; }
+  .otp.focus .box.cur { box-shadow: inset 0 0 0 2px var(--brand); background: var(--card); }
+  .otp.bad .box { box-shadow: inset 0 0 0 2px var(--warn); animation: shake .35s; }
+  @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .otp input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; border: 0; color: transparent; caret-color: transparent; }
+  .err { color: var(--warn); font-weight: 600; font-size: .9em; min-height: 1.6em; margin: 10px 0 6px; }
+  .timer { color: var(--accent); }
+  .timer.low { color: var(--warn); }
+  .linkbtn { background: none; border: 0; color: var(--sub); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; font-size: .9em; min-height: 52px; cursor: pointer; padding: 0 4px; }
+  .sms { position: fixed; top: 10px; left: 50%; transform: translate(-50%, -160%); width: calc(100% - 20px); max-width: 460px; background: var(--card); color: var(--ink); border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,.18); padding: 14px 18px; z-index: 90; transition: transform .35s; cursor: pointer; }
+  .sms.show { transform: translate(-50%, 0); }
+  .sms .from { font-size: .82em; color: var(--sub); display: flex; justify-content: space-between; }
+  .sms b { font-size: 1.15em; }
+</style>
+</head>
+<body class="locked">
+<!-- ===== 로그인 (휴대폰 번호 + 인증번호 4자리) ===== -->
+<div class="login" id="login">
+  <div class="logo"><svg class="wm" viewBox="-2 18 298 92" role="img" aria-label="Seniup"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M42 37 C38 31 31 28 24 28 C14 28 7 34 7 43 C7 53 15 57 24 60 C33 63 41 67 41 77 C41 86 34 92 24 92 C16 92 9 89 6 83"/><g transform="translate(-4 0)"><path d="M67 74 H103 A18 18 0 1 0 98 87"/></g><g transform="translate(-8 0)"><path d="M128 92 V56 M128 72 C128 61 135 56 145 56 C155 56 161 62 161 72 V92"/></g><g transform="translate(-12 0)"><path d="M186 56 V92"/></g><g transform="translate(-19 0)"><path d="M214 28 V72 C214 85 221 92 232 92 C243 92 250 85 250 72 M250 28 V92"/></g></g><circle cx="174" cy="29" r="9" fill="currentColor"/><g transform="translate(-34 0)"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M286 28 V70"/><path d="M286 37 C290 31 296 28 303 28 C313 28 320 34 320 43 C320 52 313 58 303 58 C296 58 290 55 286 50"/></g><circle cx="286" cy="91" r="9" fill="var(--logo-dot)"/></g></svg></div>
+  <div class="muted">광고 시간에 일어나면 쌓이는 크레딧</div>
+
+  <div id="stepPhone">
+    <h2>휴대폰 번호로<br>시작해요</h2>
+    <p class="muted" style="margin:0">번호를 넣으면 문자로 인증번호 4자리를 보내드려요.</p>
+    <label class="field" for="phoneIn">휴대폰 번호</label>
+    <input class="phone" id="phoneIn" type="tel" inputmode="numeric" autocomplete="tel" placeholder="예) 010 1234 5678" maxlength="13"
+           oninput="onPhoneInput()" onkeydown="if(event.key==='Enter')sendCode()">
+    <div class="err" id="phoneErr"></div>
+    <label class="agree">
+      <input type="checkbox" id="agreeChk" onchange="onPhoneInput()">
+      <span><b>[필수] 휴대폰 번호 수집·이용에 동의해요</b>
+        <span class="muted" style="display:block">로그인과 본인 확인에만 써요. 탈퇴하면 바로 지워요.</span></span>
+    </label>
+    <button class="btn block" id="sendBtn" onclick="sendCode()" disabled>인증번호 받기</button>
+    <p class="muted" style="margin:14px 0 0">인증 문자는 이 휴대폰에서 입력한 번호로 보내져요. 요금제에 따라 문자 요금이 들 수 있어요.</p>
+  </div>
+
+  <div id="stepCode" style="display:none">
+    <h2>문자로 받은<br>인증번호 4자리를 넣어 주세요</h2>
+    <p class="muted" style="margin:0"><b id="codePhone"></b> 번호로 보냈어요</p>
+    <div class="field"><span>인증번호</span><span class="timer" id="codeTimer">남은 시간 3:00</span></div>
+    <div class="otp" id="otp" onclick="$('codeIn').focus()">
+      <div class="box"></div><div class="box"></div><div class="box"></div><div class="box"></div>
+      <input id="codeIn" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="4" aria-label="인증번호 4자리"
+             oninput="onCodeInput()" onfocus="$('otp').classList.add('focus')" onblur="$('otp').classList.remove('focus')">
+    </div>
+    <div class="err" id="codeErr"></div>
+    <p class="muted" id="codeHint" style="margin:0 0 12px"></p>
+    <button class="btn block" id="verifyBtn" onclick="verifyCode()" disabled>확인하고 시작하기</button>
+    <div class="between" style="margin-top:6px">
+      <button class="linkbtn" onclick="sendCode(true)">인증번호 다시 받기</button>
+      <button class="linkbtn" onclick="backToPhone()">번호 바꾸기</button>
+    </div>
+  </div>
+</div>
+<div class="sms" id="sms" role="status" aria-live="assertive" onclick="fillFromSms()">
+  <div class="from"><span>문자 메시지 · Seniup</span><span>지금</span></div>
+  <div>[Seniup] 인증번호는 <b id="smsCode">0000</b> 입니다.</div>
+  <div class="muted" style="font-size:.85em">테스트용 화면 문자예요 · 누르면 자동으로 입력돼요</div>
+</div>
+
+<div class="app">
+  <header>
+    <button class="hbtn" id="backBtn" onclick="goBack()" aria-label="뒤로 가기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h1 id="title"><svg class="wm" viewBox="-2 18 298 92" role="img" aria-label="Seniup"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M42 37 C38 31 31 28 24 28 C14 28 7 34 7 43 C7 53 15 57 24 60 C33 63 41 67 41 77 C41 86 34 92 24 92 C16 92 9 89 6 83"/><g transform="translate(-4 0)"><path d="M67 74 H103 A18 18 0 1 0 98 87"/></g><g transform="translate(-8 0)"><path d="M128 92 V56 M128 72 C128 61 135 56 145 56 C155 56 161 62 161 72 V92"/></g><g transform="translate(-12 0)"><path d="M186 56 V92"/></g><g transform="translate(-19 0)"><path d="M214 28 V72 C214 85 221 92 232 92 C243 92 250 85 250 72 M250 28 V92"/></g></g><circle cx="174" cy="29" r="9" fill="currentColor"/><g transform="translate(-34 0)"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M286 28 V70"/><path d="M286 37 C290 31 296 28 303 28 C313 28 320 34 320 43 C320 52 313 58 303 58 C296 58 290 55 286 50"/></g><circle cx="286" cy="91" r="9" fill="var(--logo-dot)"/></g></svg></h1>
+    <button class="hbtn" id="setBtn" onclick="go('settings')" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </header>
+
+  <!-- ===== 홈 = 화면 1 ===== -->
+  <section class="screen active" id="s-home">
+    <div class="card">
+      <div class="status">
+        <div class="dot" id="dot"></div>
+        <div style="flex:1">
+          <b id="statusTitle">감지가 꺼져 있어요</b>
+          <span class="muted" id="statusSub">아래 버튼을 눌러 시작해 주세요</span>
+        </div>
+      </div>
+      <div class="adleft" id="adLeft" role="timer" aria-live="off"><span id="adLeftLabel">광고 남은 시간</span><b id="adLeftTime">3:00</b></div>
+      <div class="stack" style="margin-top:16px" id="nowBtns">
+        <button class="btn block" id="startBtn" onclick="startSensing()">시작하기</button>
+        <button class="btn block" id="guideBtn" style="display:none" onclick="openStandGuide(onAirAt())">안전하게 일어나는 법</button>
+        <button class="btn block ghost" id="demoBtn" style="display:none" onclick="demoShake()">일어나기 체험하기</button>
+      </div>
+    </div>
+
+    <div class="card" id="trialCard">
+      <h2>발표 시연</h2>
+      <p class="muted" style="margin:-6px 0 12px" id="trialSub">버튼을 누르면 지금부터 30초짜리 광고가 나온 것처럼 감지해요. 휴대폰을 들고 천천히 일어나 보세요.</p>
+      <button class="btn block" id="trialBtn" onclick="startTrial()">지금 광고 시간처럼 시연하기</button>
+      <button class="btn block line" id="trialStop" style="display:none;margin-top:10px" onclick="stopTrial()">시연 끝내기</button>
+    </div>
+
+    <div class="card hero" aria-label="오늘 일어난 횟수">
+      <div class="label">오늘 일어난 횟수</div>
+      <div class="big" id="todayStand">0번</div>
+      <div class="goal">
+        <div class="between" style="font-size:.85em;margin-bottom:6px"><span>오늘 목표 <b id="goalMin">5번</b></span><b id="goalPct">0%</b></div>
+        <div class="meter"><i id="goalBar"></i></div>
+      </div>
+      <button class="mypts" onclick="go('reward')"><span>내 크레딧</span><b id="myPts">0</b><span class="go">›</span></button>
+    </div>
+
+    <div class="card" id="bcCard">
+      <h2>다음 광고</h2>
+      <p class="bcnext big" id="bcNext"></p>
+      <p class="muted" id="bcSum" style="margin:8px 0 0"></p>
+      <div class="notice" id="bcWarn" style="display:none;margin:12px 0 0">앱을 닫아 두면 광고 시간에 알림이 늦게 올 수 있어요.
+        <button class="btn block line" style="margin-top:10px" onclick="bgPost('openBattery')">허용하러 가기</button></div>
+      <details class="fold"><summary>오늘 광고 시간 모두 보기</summary><ul class="ledger" id="bcList"></ul></details>
+    </div>
+
+    <div class="card" id="visitCard" hidden>
+      <h2>경로당·복지관에 오셨나요?</h2>
+      <p class="muted" style="margin:-6px 0 12px">버튼을 누르면 <b>+<span id="visitP">30</span>P</b> (하루 <span id="visitMax">2</span>곳까지)</p>
+      <button class="btn block" id="visitBtn" onclick="checkIn()">여기 왔어요</button>
+      <p class="bcnext" id="visitMsg" style="display:none"></p>
+      <ul class="ledger" id="visitList"></ul>
+    </div>
+
+    <div class="card" id="reportNudge" style="display:none">
+      <h2>이번 주 기록을 보내 주세요</h2>
+      <p class="muted" style="margin:-6px 0 12px">더 좋은 운동 광고를 만드는 데 써요. 이름·번호는 빠져요.</p>
+      <button class="btn block line" onclick="sendReport()">기록 보내기</button>
+    </div>
+  </section>
+
+  <!-- ===== 화면 2: 원그래프 ===== -->
+  <section class="screen" id="s-graph">
+    <div class="card">
+      <div class="daynav">
+        <button onclick="shiftDay(-1)" aria-label="이전 날">‹ 전날</button>
+        <b id="graphDate">오늘</b>
+        <button id="nextDay" onclick="shiftDay(1)" aria-label="다음 날">다음 ›</button>
+      </div>
+      <div class="donut-wrap">
+        <svg id="donut" viewBox="-30 -10 360 320" role="img" aria-label="하루 24시간 움직임 원그래프"></svg>
+        <div class="donut-center"><span class="muted">하루 움직임</span><b id="donutTotal">0분</b><span class="muted" id="donutP">0크레딧 받음</span></div>
+      </div>
+      <div class="legend">적음 <i style="background:var(--d0)"></i><i style="background:var(--d1)"></i><i style="background:var(--d2)"></i><i style="background:var(--d3)"></i> 많음</div>
+      <div class="detail" id="segDetail">원의 조각을 누르면 그 시간을 알려드려요</div>
+    </div>
+    <div class="card">
+      <h2>이날의 요약</h2>
+      <div class="summary">
+        <span>가장 많이 움직인 시간<b id="peakHour">-</b></span>
+        <span>가장 오래 쉬었던 때<b id="longIdle">-</b></span>
+        <span>이날 받은 크레딧<b id="dayPoints">0</b></span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>움직인 시간대</h2>
+      <ul class="hours" id="hourRows"></ul>
+    </div>
+    <button class="btn block" onclick="go('reward')">내 크레딧 보러 가기 ›</button>
+  </section>
+
+  <!-- ===== 화면 3: 리워드 ===== -->
+  <section class="screen" id="s-reward">
+    <div class="card wallet">
+      <div class="label">내 크레딧</div>
+      <div class="big" id="balance">0</div>
+      <div class="between" style="font-size:.9em;margin:6px 0"><span>다음 운동 티켓까지</span><b id="toTicket"></b></div>
+      <div class="meter"><i id="ticketBar"></i></div>
+      <div class="local">
+        <div class="label">내 운동 티켓<span class="muted" style="display:block;font-weight:500">단체 운동 수업에 써요</span></div>
+        <b id="localBal">0장</b>
+      </div>
+      <button class="btn coin block" onclick="openExchange()">운동 티켓으로 바꾸기</button>
+    </div>
+    <div class="card">
+      <h2>티켓으로 받는 운동 수업</h2>
+      <ol class="guide">
+        <li>운동 티켓 <b>10장</b>(어르신 10분)이 모이면 <b>1시간 단체 운동 수업</b>이 열려요.</li>
+        <li>가천대학교 운동재활학과 학생들이 <b>경로당·복지관·아파트 공용 공간</b>으로 찾아가요.</li>
+        <li>근력·균형·자세 중심의 <b>어르신 맞춤 운동</b>을 해요.</li>
+      </ol>
+      <p class="muted" style="margin:0">크레딧은 현금으로 바꿀 수 없어요. 수업 일정은 모인 티켓 수에 맞춰 따로 알려드려요.</p>
+    </div>
+    <div class="card">
+      <h2>크레딧 받는 방법</h2>
+      <div class="rule">
+        <span>광고 시간에 일어나기<br><small class="muted">하루 1번까지 인정</small></span><b>+<span id="ruleStand">300</span></b>
+      </div>
+      <p class="muted" style="margin:12px 0 0">하루 한 번씩 약 34일 일어나시면 운동 티켓 1장이 돼요. 무리하지 않도록 하루 1번만 인정해요.</p>
+      <span id="visitPTxt" hidden></span>
+    </div>
+    <div id="shopCard" hidden><input id="shopQ"><div id="chips"></div><div id="shopList"></div><button id="shopMore"></button></div>
+    <div class="card">
+      <h2>최근 받은 크레딧</h2>
+      <ul class="ledger" id="ledger"></ul>
+    </div>
+    <details class="card fold">
+      <summary>지난 기록 자세히 보기</summary>
+      <h2 style="margin-top:12px">최근 7일 받은 크레딧</h2>
+      <div class="bars" id="weekBars"></div>
+      <button class="btn block line" style="margin-top:14px" onclick="go('graph')">하루 그래프 보기</button>
+    </details>
+  </section>
+
+  <!-- ===== 가게 ===== -->
+
+  <!-- ===== 설정 ===== -->
+  <section class="screen" id="s-settings">
+    <div class="card" id="permCard" style="display:none;border:2px solid var(--brand-edge)">
+      <h2>꼭 허용해 주세요</h2>
+      <p class="muted" style="margin:-6px 0 4px">허용해야 광고 시간에 알림이 제때 와요</p>
+      <div class="set" id="notifRow" style="display:none"><b>알림 켜기</b><button class="btn block" onclick="bgPost('openNotif')">알림 켜러 가기</button></div>
+      <div class="set" id="exactRow" style="display:none"><b>정확한 시간에 알림</b><button class="btn block" onclick="bgPost('openExact')">허용하러 가기</button></div>
+      <div class="set" id="batteryRow" style="display:none"><b>앱을 닫아도 알림 받기</b><button class="btn block" onclick="bgPost('openBattery')">허용하러 가기</button></div>
+      <div class="set" id="stepRow" style="display:none"><b>걸음 세기</b><button class="btn block line" onclick="bgPost('askSteps')">허용하기</button></div>
+    </div>
+    <div class="card">
+      <h2>보기 · 소리</h2>
+      <div class="set"><b>글씨 크기</b><div class="opts" id="fsOpts"></div></div>
+      <div class="set"><b>소리로 알려주기</b><span class="muted">"일어나세요"와 크레딧 소식을 말로 알려드려요</span><div class="opts" id="voiceOpts"></div></div>
+    </div>
+    <div class="card">
+      <h2>일어나기</h2>
+      <div class="set" style="padding-top:0"><b>일어나는 방법</b><span class="muted">몸 상태에 맞게 골라 주세요</span><div class="opts" id="standModeOpts"></div></div>
+      <div class="set"><b>하루 목표</b><div class="opts" id="goalOpts"></div></div>
+      <div class="stack" style="margin-top:12px"><button class="btn block ghost" onclick="openStandGuide()">안전하게 일어나는 법 보기</button><button class="btn block ghost" onclick="openSafety(false)">안전 안내·연구 근거 다시 보기</button></div>
+    </div>
+    <div class="card">
+      <h2>가족</h2>
+      <div class="set" style="padding-top:0"><b>가족 전화번호</b>
+        <input class="tel" id="guardian" type="tel" inputmode="tel" placeholder="예) 010 1234 5678" onchange="saveGuardian()" aria-label="가족 전화번호"></div>
+      <div class="set"><b>12시간 움직임이 없으면 가족에게 문자</b><div class="opts" id="safetyOpts"></div></div>
+      <p class="bcnext" id="safetyInfo" style="display:none"></p>
+      <div class="set" id="safetyPerm" style="display:none"><b>문자 보내기 허용이 필요해요</b><button class="btn block" onclick="bgPost('askSafetyPerms')">허용하기</button></div>
+      <button class="btn block line" style="margin-top:12px" onclick="shareReport()">가족에게 오늘 기록 보내기</button>
+    </div>
+    <div class="card stack">
+      <button class="btn block ghost" onclick="openOnboarding()">사용 방법 다시 보기</button>
+    </div>
+    <div class="card">
+      <h2>내 계정</h2>
+      <p style="margin:0 0 14px"><b id="myPhone"></b> 번호로 로그인했어요</p>
+      <button class="btn block line" onclick="logout()">로그아웃</button>
+    </div>
+    <details class="card fold">
+      <summary>자세한 설정 <small class="muted">(보통은 바꾸지 않아도 돼요)</small></summary>
+      <div class="set"><b>화면 색</b><div class="opts" id="themeOpts"></div></div>
+      <div class="set"><b>광고 시작 알림</b><span class="muted">꺼도 광고 시간에는 감지해요</span><div class="opts" id="alarmsOnOpts"></div></div>
+      <div class="set"><b>움직임 민감도</b><span class="muted">작은 움직임도 잡으려면 '예민'</span><div class="opts" id="sensOpts"></div></div>
+      <div class="set"><b>움직이면 알림</b><div class="opts" id="notifyOpts"></div></div>
+      <div class="set"><b>오래 앉아 있으면 알림</b><div class="opts" id="nudgeOpts"></div></div>
+      <div class="set"><b>광고 시간표</b><ul class="ledger" id="schedList"></ul></div>
+      <p class="muted" id="bgWebNote" style="margin:8px 0 0">휴대폰 앱(APK)에서는 앱을 닫아 두어도 광고 시간이 되면 저절로 감지해요. 지금 화면(웹)에서는 이 화면을 켜 두었을 때만 감지해요.</p>
+      <div class="set"><b>운영팀에 기록 보내기</b><span class="muted">최근 14일 기록을 익명 번호로 문자로 보내요</span><button class="btn block line" onclick="sendReport()">기록 보내기</button><span class="muted" id="reportLast"></span></div>
+      <div class="set"><b>안부 문자 시험</b><ul class="ledger" id="safetyLog" style="display:none"></ul><button class="btn block line" id="safetyTest" style="display:none" onclick="testSafety()">시험 문자 보내 보기</button></div>
+      <div class="stack" style="margin-top:12px">
+        <button class="btn block line" onclick="demoShake();go('home')">일어나기 체험해 보기</button>
+        <button class="btn block line" onclick="openTv()">TV 볼 때 큰 화면 켜두기</button>
+        <button class="btn block ghost" onclick="resetAll()">기록 모두 지우기</button>
+      </div>
+    </details>
+  </section>
+
+  <!-- ===== 편집자(운영팀) 화면 — 정해진 번호로 로그인했을 때만 ===== -->
+  <section class="screen" id="s-editor">
+    <div class="card">
+      <h2>수집된 데이터</h2>
+      <p class="muted" style="margin:-6px 0 6px" id="edSrc"></p>
+      <p class="muted" style="margin:0 0 10px" id="edLast"></p>
+      <div class="duo" style="margin-bottom:10px">
+        <button class="btn" id="edInbox" onclick="edReadInbox()">문자함에서 가져오기</button>
+        <button class="btn line" onclick="edTogglePaste()">붙여넣기</button>
+      </div>
+      <div id="edPasteBox" style="display:none" class="stack">
+        <textarea class="paste" id="edPaste" placeholder="[Seniup 기록]으로 시작하는 문자를 여기에 붙여넣어 주세요 (여러 개 한꺼번에 가능)"></textarea>
+        <button class="btn block" onclick="edImportText($('edPaste').value)">붙여넣은 기록 가져오기</button>
+      </div>
+      <div class="opts" id="edRange" style="margin-top:6px"></div>
+    </div>
+    <div class="card"><h2>한눈에 보기</h2><p class="muted" style="margin:-6px 0 8px" id="edCmpNote"></p><div class="kpis" id="edKpi"></div></div>
+    <div class="card" id="edWatchCard"><h2>살펴볼 어르신</h2><p class="muted" style="margin:-6px 0 8px">7일 넘게 기록이 안 왔거나, 참여율이 30%보다 낮은 분이에요. 누르면 자세히 볼 수 있어요.</p><ul class="ledger" id="edWatch"></ul></div>
+    <div class="card"><h2>광고 회차별 참여</h2><p class="muted" style="margin:-6px 0 8px">노출 = 광고 시간에 앱이 감지를 시작한 횟수 · 참여율 = 일어남 ÷ 노출</p><div style="overflow-x:auto"><table class="dtable" id="edSlots"></table></div></div>
+    <div class="card"><h2>날짜별 참여율</h2><p class="muted" style="margin:-6px 0 8px" id="edDaysNote"></p><div style="overflow-x:auto"><div class="bars" id="edDays"></div></div></div>
+    <div class="card"><h2>일어나기 방법별</h2><p class="muted" style="margin:-6px 0 8px">어르신이 고른 방법(보통·지팡이·앉아서)에 따라 참여가 어떻게 다른지 봐요</p><div style="overflow-x:auto"><table class="dtable" id="edModes"></table></div></div>
+    <div class="card"><h2>반응 시간 분포</h2><p class="muted" style="margin:-6px 0 8px">광고 시작부터 일어나기까지 걸린 시간</p><div style="overflow-x:auto"><table class="dtable" id="edLat"></table></div></div>
+    <div class="card"><h2>감지 방법</h2><div style="overflow-x:auto"><table class="dtable" id="edHow"></table></div></div>
+    <div class="card"><h2>어르신별 (익명 번호)</h2><p class="muted" style="margin:-6px 0 8px">표 머리를 누르면 그 순서로 정렬돼요 · 줄을 누르면 날짜별 기록을 봐요</p><div style="overflow-x:auto"><table class="dtable click" id="edUsers"></table></div></div>
+    <div class="card stack">
+      <h2>내보내기</h2>
+      <button class="btn block" onclick="edShareSummary()">보고용 요약 보내기 (카톡·문자)</button>
+      <button class="btn block line" onclick="edExport()">⬇️ 전체 기록 CSV로 내보내기 (엑셀)</button>
+      <button class="btn block ghost" onclick="edClear()">가져온 기록 모두 지우기</button>
+    </div>
+    <div class="card"><h2>편집자 계정</h2><p style="margin:0 0 14px"><b id="edPhone"></b> (편집자)</p><button class="btn block line" onclick="edLogout()">로그아웃</button></div>
+  </section>
+
+  <nav class="tabbar" aria-label="메뉴">
+    <button data-tab="home" onclick="go('home')" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fillon" d="M3.5 10.6 12 3.5l8.5 7.1V20a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z" fill="currentColor" opacity=".9"/></svg>홈</button>
+    <button data-tab="reward" onclick="go('reward')"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fillon" d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.2a2.8 2.8 0 0 0 0 5.6V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.2a2.8 2.8 0 0 0 0-5.6z" fill="currentColor" opacity=".9"/><path d="M14.5 7.5v9" stroke="var(--card)" stroke-width="1.6" stroke-dasharray="1.8 1.8"/></svg>크레딧·수업</button>
+  </nav>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" onclick="this.classList.remove('show')"></div>
+<div class="celebrate" id="celebrate"><div><span>🪙</span><em id="celebrateTxt" style="font-style:normal">+0</em></div></div>
+
+<!-- 크레딧 전환 -->
+<div class="modal-bg" id="exModal" onclick="if(event.target===this)closeModal('exModal')">
+  <div class="modal" role="dialog" aria-labelledby="exTitle">
+    <h3 id="exTitle">운동 티켓으로 바꾸기</h3>
+    <p class="muted" style="margin:0">10,000크레딧이 운동 티켓 1장이 돼요.</p>
+    <div class="stepper">
+      <button onclick="stepEx(-1)" aria-label="티켓 1장 줄이기">−</button>
+      <b id="exAmt">1장</b>
+      <button onclick="stepEx(1)" aria-label="티켓 1장 늘리기">+</button>
+    </div>
+    <p style="text-align:center;margin:-6px 0 6px;font-weight:700" id="exAfter"></p>
+    <p class="muted" style="text-align:center;margin:0 0 16px">바꾼 다음에는 되돌릴 수 없어요.</p>
+    <div class="stack">
+      <button class="btn block coin" onclick="doExchange()">바꾸기</button>
+      <button class="btn block line" onclick="closeModal('exModal')">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 안전 안내 · 동의 -->
+<div class="modal-bg" id="safeModal" onclick="if(event.target===this&&!safeRequired)closeModal('safeModal')">
+  <div class="modal safe" role="dialog" aria-labelledby="safeTitle">
+    <h3 id="safeTitle">시작하기 전에 꼭 읽어 주세요</h3>
+    <p class="muted" style="margin:0">SeniUP은 TV 광고 시간에 잠깐 일어나도록 돕는 예방 운동 앱이에요. 병을 치료하는 의료 서비스는 아니에요.</p>
+
+    <h4>왜 '일어나기'인가요? · 연구 근거</h4>
+    <ul class="reflist">
+      <li>앉아 있는 시간을 자주 끊을수록 허리둘레·혈당 수치가 좋았어요<small>Healy 외, Diabetes Care (2008)</small></li>
+      <li>20분마다 2분 가볍게 움직이면 식후 혈당이 낮아졌어요<small>Dunstan 외, Diabetes Care (2012)</small></li>
+      <li>60~89세 어르신이 앉는 시간을 하루 약 32분 줄이자 혈압도 낮아졌어요<small>Rosenberg 외, JAMA Network Open (2024)</small></li>
+      <li>TV 광고 시간마다 움직이자 하루 걸음 수가 4,611보에서 7,605보로 늘었어요<small>Steeves 외, IJBNPA (2012)</small></li>
+      <li>휴대폰으로 어르신의 일어서기를 94% 이상 정확하게 잴 수 있었어요<small>Sensors (2021)</small></li>
+    </ul>
+    <p class="muted" style="margin:4px 0 0">TV 광고 영상만으로 같은 효과가 나는지는 아직 확인 중이에요. 그래서 시범 운영 기록으로 함께 살펴봐요.</p>
+
+    <h4>이렇게 해 주세요 · 주의사항</h4>
+    <ol class="guide">
+      <li><b>팔걸이나 탁자를 짚고 천천히</b> 일어나세요. 급하게 서지 마세요.</li>
+      <li>미끄러운 양말·바닥은 피하고, <b>발밑의 물건</b>을 먼저 치워 주세요.</li>
+      <li>서기 어려우면 설정에서 <b>'앉아서만'</b> 방법을 고르세요.</li>
+      <li>식사 바로 뒤, 약을 먹고 졸릴 때는 무리하지 마세요.</li>
+      <li>크레딧은 하루 1번만 드려요. <b>여러 번 무리해서 일어나지 않아도 돼요.</b></li>
+      <li>최근 수술·낙상을 겪었거나 심장·혈압 질환이 있으면 <b>먼저 담당 의사와 상의</b>해 주세요.</li>
+    </ol>
+
+    <div class="stopbox" role="alert">
+      <h4>이럴 때는 바로 멈추세요</h4>
+      <ul>
+        <li>어지럽거나 눈앞이 깜깜해질 때</li>
+        <li>가슴이 답답하거나 아플 때, 숨이 많이 찰 때</li>
+        <li>식은땀이 나거나 관절이 아플 때</li>
+      </ul>
+      <p><b>그 자리에 앉아 안정을 취하세요.</b> 쉬어도 나아지지 않으면 가까운 병원에 가거나 가족에게 알려 주세요.</p>
+      <p><b>가슴 통증이 심하거나, 숨쉬기 힘들거나, 한쪽 팔다리에 힘이 빠지면 바로 119에 전화하세요.</b></p>
+      <a class="btn warn block" href="tel:119">119 전화하기</a>
+    </div>
+
+    <label class="agree" id="safeAgreeRow" style="background:var(--card2);margin-top:18px">
+      <input type="checkbox" id="safeChk" onchange="$('safeOk').disabled=!this.checked">
+      <span><b>[필수] 안전 안내를 모두 읽었어요</b>
+        <span class="muted" style="display:block">제 몸 상태에 맞게 무리하지 않고, 이상이 있으면 바로 쉴게요.</span></span>
+    </label>
+    <div class="stack">
+      <button class="btn block" id="safeOk" onclick="agreeSafety()" disabled>동의하고 시작하기</button>
+      <button class="btn block line" id="safeClose" onclick="closeModal('safeModal')" style="display:none">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 처음 안내 -->
+<div class="modal-bg" id="onbModal">
+  <div class="modal onb" role="dialog" aria-label="사용 방법">
+    <div id="onbBody"></div>
+    <div class="dots" id="onbDots"></div>
+    <div class="stack" id="onbBtns"></div>
+  </div>
+</div>
+
+<!-- 안전하게 일어나기 안내 -->
+<div class="modal-bg" id="standModal" onclick="if(event.target===this)closeModal('standModal')">
+  <div class="modal" role="dialog" aria-labelledby="standTitle">
+    <div class="pic" style="font-size:3em;text-align:center" id="standPic">🧍</div>
+    <h3 id="standTitle">광고 시간이에요! 일어나 볼까요?</h3>
+    <ol class="guide" id="standSteps"></ol>
+    <div class="notice" style="margin:0 0 16px">어지럽거나 가슴이 답답하면 <b>바로 앉아서 쉬세요.</b> 쉬어도 나아지지 않으면 가까운 병원에 가세요.</div>
+    <div class="stack">
+      <button class="btn block" onclick="speakGuide()">소리로 듣기</button>
+      <button class="btn block line" onclick="closeModal('standModal')">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 편집자: 어르신 한 분 자세히 -->
+<div class="modal-bg" id="edUserModal" onclick="if(event.target===this)closeModal('edUserModal')">
+  <div class="modal" role="dialog" aria-labelledby="edUserTitle">
+    <h3 id="edUserTitle"></h3>
+    <p class="muted" id="edUserSub" style="margin:-4px 0 10px"></p>
+    <div style="overflow-x:auto;margin-bottom:14px"><table class="dtable" id="edUserDays"></table></div>
+    <div class="stack">
+      <button class="btn block line" onclick="closeModal('edUserModal')">닫기</button>
+      <button class="btn block ghost" id="edUserDel">이 분의 가져온 기록 지우기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 공용 확인창 -->
+<div class="modal-bg" id="askModal">
+  <div class="modal" role="alertdialog" aria-labelledby="askTitle">
+    <h3 id="askTitle"></h3>
+    <p class="muted" id="askBody" style="margin:0 0 18px"></p>
+    <div class="stack">
+      <button class="btn block" id="askOk">확인</button>
+      <button class="btn block line" id="askCancel" onclick="closeModal('askModal')">취소</button>
+    </div>
+  </div>
+</div>
+
+<!-- TV 모드 -->
+<div class="tv" id="tv" role="dialog" aria-label="TV 볼 때 화면">
+  <div class="date" id="tvDate"></div>
+  <div class="clock" id="tvClock">00:00</div>
+  <div class="state"><span class="dot on" id="tvDot"></span><span id="tvState">움직임을 기다리고 있어요</span></div>
+  <div class="today">오늘 <b id="tvMin">0번</b> 일어났어요 · 내 크레딧 <b id="tvP">0</b></div>
+  <div class="date" style="margin-top:8px">휴대폰을 옆에 두고 편하게 TV 보세요.<br>광고가 나오면 휴대폰을 들고 일어나세요.</div>
+  <button class="btn" onclick="closeTv()">나가기</button>
+</div>
+
+<script>
+/* ================== 설정값 ================== */
+const DAILY_CAP = 0;   // 사업계획서 기준: 움직임 시간으로는 크레딧을 주지 않아요 (기록만 해요)          // 움직임 크레딧 하루 최대
+const ATTEND_P = 0, GOAL_P = 0; // 사업계획서 기준: 출석·목표 크레딧 없음
+const STEPS_PER_P = 100;        // 걸음 보너스: 100걸음마다 1P (캐시워크 '100걸음 = 1캐시'와 같은 기준)
+const STILL_FOR_ALERT = 5 * 60; // 5분 이상 가만히 있다가 움직이면 '움직임 감지' 알림
+const KEEP_DAYS = 120;          // 기록 보관 기간
+// 📺 광고 시간표 — 운영자(방송사와 정한 송출 시각)가 정해요. '광고 시간 = 일어나는 시간'
+//   t: 광고 시작(24시간제 'HH:MM'), ad: 광고 길이(초, 15~30), min: 일어날 시간 여유(분), n: 어느 프로그램 사이 광고인지
+//   광고가 시작되면 알림을 드리고, min분 동안만 '일어나기'를 감지해요. 그 밖의 시간(주무시는 시간 포함)에는 감지하지 않아요.
+//   아래는 예시 시각이에요 — 실제 송출 시각으로 바꿔 주세요 (휴대폰 앱의 알람·감지도 이 표를 그대로 따라요).
+const ADS = [
+  { t: '09:20', ad: 30, n: '아침 드라마 중간광고' },
+  { t: '09:50', ad: 30, n: '아침 드라마 끝 광고' },
+  { t: '12:20', ad: 30, n: '점심 뉴스 중간광고' },
+  { t: '12:50', ad: 30, n: '점심 뉴스 끝 광고' },
+  { t: '19:25', ad: 30, n: '저녁 뉴스 중간광고' },
+  { t: '19:55', ad: 30, n: '저녁 뉴스 끝 광고' },
+  { t: '21:20', ad: 30, n: '저녁 드라마 중간광고' },
+  { t: '21:50', ad: 30, n: '저녁 드라마 끝 광고' },
+];
+const STAND_P = 300;         // 사업계획서 기준: 광고 시간에 일어나면 300크레딧 (하루 1번만)
+const TICKET = 10000;        // 1만 크레딧 = 운동 티켓 1장          // 광고 1번에 일어나면 크레딧
+/* 🧍 일어나기 판정 (안드로이드 StandDetector와 같은 숫자)
+   광고 30초 안에 아래 중 하나면 '일어남'으로 쳐요 (광고 1번에 1회만)
+     걸음        : 걸음 6번 이상 (걸었다면 일어난 거예요)
+     몸 올라감+걸음 : 가속도로 잰 휴대폰 높이가 30cm 넘게 올라가고 10초 안에 2걸음 이상
+     몸 올라감+기압 : 30cm 넘게, 0.9초 이상에 걸쳐 올라가고 기압이 0.03hPa(약 25cm) 넘게 낮아짐 (기압 센서가 있는 갤럭시)
+     기압+걸음    : 기압이 0.04hPa(약 33cm) 넘게 낮아진 채 유지되고 2걸음 이상
+     몸 올라감     : 0.9초 이상에 걸쳐 38cm 넘게 올라감
+   걸음은 이 감지기가 따로 세요: 위로 튀는 힘이 0.15초 넘게 이어지고(다리 떨기·흔들기는 0.1초 안팎),
+   0.45~1.5초 간격으로 고르게 이어진 것만 걸음으로 쳐요.
+   앉은 채로 휴대폰을 집어 드는 건 0.6초 안팎으로 빨라서, '0.9초 이상'으로 일어나기와 구분해요.
+   일어나기는 '올라가며 빨라졌다 느려지는' 한 동작이라, 방향이 4번 넘게 바뀌는 흔들기는 빼요.
+   '앉아서만' 방법을 고른 분은 광고 시간에 10초 넘게 움직이면(ENMO 20mg 이상, 앉아서 하는 동작 수준) 참여로 쳐요. */
+const ST = { BURST: 0.4, QUIET: 0.2, ACTIVE: 0.3, BURST_MAX_MS: 4000, PRE_MS: 500, RISE_M: 0.3, RISE_BIG_M: 0.38, RISE_SLOW_MS: 900, BARO_SUP: 0.03, BARO_STEP: 0.04,
+             CONFIRM_MS: 10000, WALK_STEPS: 6, STEP_MIN_MS: 450, STEP_MAX_MS: 1500, MAX_FLIPS: 4, LOBE_MS: 150, SIT_ACTIVE_S: 10, SIT_MG: 20, M_PER_HPA: 8.3 };
+/* 🏃 움직임 판정 기준 — 연구에서 쓰는 ENMO(중력을 뺀 가속도 크기, 단위 mg) 방식
+   1초 평균 ENMO가 기준 이상이거나, 그 1초에 걸음이 1번 이상 잡히면 '움직인 1초'로 쳐요.
+   기준값 근거 (허리·주머니 착용 가속도계 연구, Hildebrand 2014/2016):
+     보통 47 mg = 가벼운 활동 시작점 · 둔감 69 mg = 중간 강도 활동 시작점 · 예민 30 mg = 앉아서 하는 가벼운 체조
+     가만히 둔 휴대폰·앉아서 TV만 볼 때는 10 mg 안팎이라 움직임으로 치지 않아요 (노인 좌식 기준 7 mg).
+   걸음은 휴대폰의 걸음 센서(캐시워크·삼성 헬스와 같은 방식)를 먼저 쓰고, 없으면 아래 방식으로 직접 세요.
+   안드로이드 코드(MotionCalc)와 숫자가 같아야 해요. */
+const SENS = { low: 69, mid: 47, high: 30 };   // mg
+/* 📍 방문 크레딧 — 운영자가 정한 시설(경로당·노인복지관·문화센터 등)에 가서 '여기 왔어요'를 누르면 크레딧
+   lat/lng: 시설 위치(지도 앱에서 복사), r: 인정 반경(m). 아래는 예시 위치예요 — 실제 시설로 바꿔 주세요.
+   공공데이터포털의 '전국경로당표준데이터'·'노인복지시설' 목록을 그대로 옮겨 넣을 수 있어요. */
+const PLACES = [
+  { id: 'p1', n: '행복동 경로당', type: '경로당', ic: '🏠', lat: 37.56650, lng: 126.97800, r: 100 },
+  { id: 'p2', n: '사랑 노인복지관', type: '노인복지관', ic: '🏛️', lat: 37.56980, lng: 126.98270, r: 150 },
+  { id: 'p3', n: '중앙 문화센터', type: '문화센터', ic: '🎭', lat: 37.57040, lng: 126.97690, r: 150 },
+  { id: 'p4', n: '시립 어르신 도서관', type: '도서관', ic: '📚', lat: 37.56380, lng: 126.98190, r: 120 },
+];
+const VISIT_P = 0;  // 사업계획서 기준: 방문 크레딧 없음 (화면에서도 숨김)        // 시설 1곳 방문 크레딧 (움직임 하루 최대 100P와는 따로)
+const VISIT_MAX = 2;       // 하루에 크레딧을 받는 시설 수
+const VISIT_ACC = 150;     // 위치 오차가 이보다 크면 다시 확인해요 (m)
+const G = 9.80665;
+const STEP_PEAK = 1.2;      // 걸음 봉우리: 중력보다 1.2 m/s²(약 0.12 g) 넘게 튀면 한 걸음
+const STEP_GAP_MS = 300;    // 걸음 사이 최소 0.3초 (1초에 3걸음 넘게는 안 셈)
+const KEY = 'checkmovie.v1'; // 저장 키는 예전 기록을 그대로 쓰려고 이름을 바꾸지 않아요
+// 저장소가 막힌 환경(공유 링크 미리보기 등)에서는 메모리에 잠시 저장해요
+const store = (() => {
+  const mem = {}; let ls = null;
+  try { ls = window.localStorage; ls.setItem('__wk', '1'); ls.removeItem('__wk'); } catch (e) { ls = null; }
+  return {
+    getItem: k => { try { if (ls) return ls.getItem(k); } catch (e) {} return k in mem ? mem[k] : null; },
+    setItem: (k, v) => { try { if (ls) { ls.setItem(k, v); return; } } catch (e) {} mem[k] = String(v); },
+    removeItem: k => { try { if (ls) ls.removeItem(k); } catch (e) {} delete mem[k]; },
+  };
+})();
+
+/* ================== 저장 데이터 ================== */
+function blankSettings() { return { sens: 'mid', notify: true, nudge: 60, goal: 60, fs: 'mid', theme: 'light', voice: true, guardian: '', alarmsOn: true, safety: false, standMode: 'normal', goalStand: 5 }; }
+function blank() { return { days: {}, points: 0, local: 0, ledger: [], attend: [], goalDone: [], safetyLog: [], onboarded: false, settings: blankSettings() }; }
+// 기록은 로그인한 번호마다 따로 저장해요 (같은 휴대폰을 다른 번호로 써도 섞이지 않게)
+let S = null, userKey = KEY;
+function loadUser(phone) {
+  userKey = `${KEY}:${phone}`;
+  try {
+    // 로그인 기능이 생기기 전 기록이 있으면 처음 로그인한 번호로 옮겨요
+    if (!store.getItem(userKey) && store.getItem(KEY)) {
+      store.setItem(userKey, store.getItem(KEY)); store.removeItem(KEY);
+    }
+    S = Object.assign(blank(), JSON.parse(store.getItem(userKey) || '{}'));
+    S.settings = Object.assign(blankSettings(), S.settings);
+    if (S.settings.big === true) { S.settings.fs = 'big'; delete S.settings.big; } // 예전 버전 '큰 글씨' 옮기기
+    if (!S.firstAt) S.firstAt = Date.now(); // 처음 쓴 날 (기록 보내기 알림은 3일 뒤부터)
+  } catch (e) { S = blank(); }
+}
+// 💰 쌓인 크레딧은 코인을 누르지 않아도 저장할 때마다 바로 '내 크레딧'에 들어가요 (내역은 하루 한 줄로 합쳐요)
+const AUTO_MEMO = '일어나기·움직임 크레딧 (저절로 받음)';
+function autoCollect() {
+  if (!S || !S.days) return;
+  const p = Object.values(S.days).reduce((a, d) => a + (d.pending || 0), 0);
+  if (!p) return;
+  Object.values(S.days).forEach(d => { d.pending = 0; });
+  S.points += p;
+  const l = S.ledger[0], today = dkey(new Date());
+  if (l && l.memo === AUTO_MEMO && dkey(new Date(l.t)) === today) { l.amt += p; l.t = Date.now(); }
+  else addLedger('earn', p, AUTO_MEMO);
+}
+function save() { if (!S) return; autoCollect(); try { store.setItem(userKey, JSON.stringify(S)); } catch (e) {} }
+
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, '0');
+const dkey = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const todayKey = () => dkey(new Date());
+const fmt = n => n.toLocaleString('ko-KR');
+function fmtMin(m) {
+  if (m < 60) return `${m}분`;
+  const h = Math.floor(m / 60), r = m % 60;
+  return r ? `${h}시간 ${r}분` : `${h}시간`;
+}
+function hourName(h) {
+  if (h === 0) return '밤 12시';
+  if (h < 12) return (h < 6 ? '새벽 ' : '오전 ') + h + '시';
+  if (h === 12) return '낮 12시';
+  return (h < 18 ? '오후 ' : h < 22 ? '저녁 ' : '밤 ') + (h - 12) + '시';
+}
+function emptyDay() { return { bc: {}, sec: Array(24).fill(0), earn: Array(24).fill(0), st: Array(24).fill(0), steps: 0, carrySec: 0, carrySteps: 0, pending: 0, earned: 0, idle: [], visits: [] }; }
+function day(k = todayKey()) {
+  if (!S.days[k]) { S.days[k] = emptyDay(); prune(); }
+  return S.days[k];
+}
+function prune() {
+  const lim = new Date(); lim.setDate(lim.getDate() - KEEP_DAYS);
+  const lk = dkey(lim);
+  Object.keys(S.days).forEach(k => { if (k < lk && !S.days[k].pending) delete S.days[k]; });
+}
+const minutes = d => Math.floor(d.sec.reduce((a, b) => a + b, 0) / 60);
+const totalPending = () => Object.values(S.days).reduce((a, d) => a + (d.pending || 0), 0);
+function addLedger(type, amt, memo) {
+  S.ledger.unshift({ t: Date.now(), type, amt, memo });
+  S.ledger = S.ledger.slice(0, 300);
+}
+
+/* ================== 휴대폰(플러터 앱)과 연결 ================== */
+const native = name => window[name] && typeof window[name].postMessage === 'function' ? window[name] : null;
+function openExternal(url) {
+  const ch = native('LinkChannel');
+  if (ch) return ch.postMessage(url);
+  if (/^(sms|tel):/.test(url)) location.href = url; else window.open(url, '_blank', 'noopener');
+}
+let wakeLock = null;
+async function keepScreenOn(on) {
+  const ch = native('WakeChannel');
+  if (ch) return ch.postMessage(on ? 'on' : 'off');
+  try {
+    if (on && 'wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen');
+    else if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
+  } catch (e) {}
+}
+
+/* ================== 움직임 감지 ================== */
+let sensing = false, samples = [], base = 0, stepArmed = true, lastStepTs = 0, secSteps = 0, lastMoveTs = Date.now(), nudged = false, wasStill = true, liveLevel = 0, liveMoving = false, gotSensor = false, loopId = null;
+
+// 0.05초마다 들어오는 가속도 값 1개 처리: ENMO 쌓기 + 걸음 세기
+function onSample(x, y, z, ts = Date.now()) {
+  const mag = Math.hypot(x, y, z);
+  if (!base) base = mag;                      // 휴대폰마다 다른 중력 오차를 없애려고 천천히 따라가는 기준선
+  base += (mag - base) * 0.02;
+  const dev = mag - base;
+  samples.push(Math.max(0, dev) / G * 1000);  // mg
+  if (stepArmed && dev > STEP_PEAK && ts - lastStepTs >= STEP_GAP_MS) { secSteps++; lastStepTs = ts; stepArmed = false; }
+  else if (dev < 0) stepArmed = true;         // 기준선 아래로 내려와야 다음 걸음
+  stand.acc(x, y, z, ts);
+}
+// 🧍 일어나기 감지기 (광고 시간마다 새로 시작)
+function makeStand() {
+  const D = { gv: null, burst: null, cand: null, steps: [], press: [], hist: [], hasBaro: false, done: false, active: 0, t0: 0, lobe: 0, lobePk: 0, lastStep: 0 };
+  D.reset = ts => { D.cand = null; D.burst = null; D.steps = []; D.done = false; D.active = 0; D.t0 = ts; };
+  D.acc = (x, y, z, ts) => {
+    if (!D.gv) D.gv = [x, y, z];
+    const gm = Math.hypot(...D.gv), dev = Math.hypot(x, y, z) - gm;
+    // 걸음: 위로 튄 구간(dev>0)이 0.15초 넘게 이어지고 봉우리가 1.2 m/s² 넘으면 한 걸음
+    if (dev > 0) { if (!D.lobe) { D.lobe = ts; D.lobePk = 0; } D.lobePk = Math.max(D.lobePk, dev); }
+    else if (D.lobe) {
+      if (D.lobePk > STEP_PEAK && ts - D.lobe >= ST.LOBE_MS && ts - D.lastStep >= ST.STEP_MIN_MS) { D.step(ts); D.lastStep = ts; }
+      D.lobe = 0;
+    }
+    D.hist.push([ts, x, y, z, D.gv[0], D.gv[1], D.gv[2]]); while (D.hist.length && ts - D.hist[0][0] > 1500) D.hist.shift();
+    if (!D.burst) {
+      for (let i = 0; i < 3; i++) D.gv[i] += ([x, y, z][i] - D.gv[i]) * 0.02; // 중력 방향(천천히 따라감)
+      if (Math.abs(dev) > ST.BURST) {
+        // 움직임은 기준을 넘기 조금 전부터 시작돼요 → 0.5초 앞부터 다시 계산 (중력 방향은 1.5초 전 값)
+        const h0 = D.hist[0], g = Math.hypot(h0[4], h0[5], h0[6]), u = [h0[4] / g, h0[5] / g, h0[6] / g];
+        const pre = D.hist.filter(r => ts - r[0] <= ST.PRE_MS);
+        const b = D.burst = { v: 0, h: 0, hMax: 0, start: pre[0][0], last: pre[0][0], g, u, quiet: 0, a1: 0, a2: 0, sign: 0, flips: 0 };
+        for (const r of pre.slice(1)) D.integrate(b, r[0], r[1], r[2], r[3]);
+      }
+      return;
+    }
+    const b = D.burst;
+    D.integrate(b, ts, x, y, z);
+    b.quiet = Math.abs(dev) < ST.QUIET ? b.quiet + 1 : 0;
+    if (b.quiet >= 10 || ts - b.start > ST.BURST_MAX_MS) { // 움직임이 0.5초 멈추면 한 동작이 끝난 걸로
+      const dur = b.a2 - b.a1; // 실제로 힘이 들어간 시간 (빨리 집어 드는 동작은 짧아요)
+      if (b.hMax >= ST.RISE_M && b.flips <= ST.MAX_FLIPS && (!D.cand || b.hMax > D.cand.h)) D.cand = { ts: b.start, h: b.hMax, dur };
+      D.burst = null;
+    }
+  };
+  // 중력 방향으로만 가속도를 두 번 더해서 휴대폰이 얼마나 올라갔는지 계산 (옆으로 흔드는 건 빼요)
+  D.integrate = (b, ts, x, y, z) => {
+    const dt = Math.min(0.1, Math.max(0, (ts - b.last) / 1000)); b.last = ts;
+    const av = x * b.u[0] + y * b.u[1] + z * b.u[2] - b.g;
+    if (Math.abs(av) > ST.ACTIVE) {
+      if (!b.a1) b.a1 = ts; b.a2 = ts;
+      const sg = Math.sign(av); if (b.sign && sg !== b.sign) b.flips++; b.sign = sg; // 위아래 방향이 바뀐 횟수
+    }
+    b.v += av * dt; b.h += b.v * dt;
+    if (b.h > b.hMax) b.hMax = b.h;
+  };
+  D.pressure = (p, ts) => { D.hasBaro = true; D.press.push([ts, p]); while (D.press.length && ts - D.press[0][0] > 20000) D.press.shift(); };
+  const med = (a, b) => { const v = D.press.filter(x => x[0] >= a && x[0] <= b).map(x => x[1]).sort((x, y) => x - y); return v.length ? v[v.length >> 1] : null; };
+  D.drop = (refA, refB, ts) => { const before = med(refA, refB), after = med(ts - 2000, ts); return before == null || after == null ? 0 : before - after; };
+  D.step = ts => { D.steps.push(ts); if (D.steps.length > 400) D.steps.splice(0, 200); };
+  // 규칙적인 걸음만 세요: 0.45~1.5초 간격이고, 간격이 고른(가운데 값의 ±30%) 걸음
+  D.realSteps = (a = 0, b = Infinity) => {
+    const t = D.steps.filter(x => x >= a && x <= b), gaps = [];
+    for (let i = 1; i < t.length; i++) { const g = t[i] - t[i - 1]; if (g >= ST.STEP_MIN_MS && g <= ST.STEP_MAX_MS) gaps.push(g); }
+    if (!gaps.length) return 0;
+    const m = gaps.slice().sort((x, y) => x - y)[gaps.length >> 1];
+    return gaps.filter(g => g >= m * 0.7 && g <= m * 1.3).length + 1;
+  };
+  D.second = (moving) => { if (moving) D.active++; };
+  // 1초마다 판정: 일어났으면 {how, h} 한 번만 돌려줘요
+  D.check = (ts, mode) => {
+    if (D.done) return null;
+    let r = null;
+    if (mode === 'sit') { if (D.active >= ST.SIT_ACTIVE_S) r = { how: 'm', h: 0 }; }
+    else {
+      if (D.realSteps() >= ST.WALK_STEPS) r = { how: 's', h: 0 };
+      const c = D.cand;
+      if (!r && c && ts - c.ts >= 1500) {
+        const stepsAfter = D.realSteps(c.ts, c.ts + ST.CONFIRM_MS);
+        const dp = D.hasBaro ? D.drop(c.ts - 4000, c.ts - 500, ts) : 0;
+        const slow = c.dur >= ST.RISE_SLOW_MS;
+        if (stepsAfter >= 2) r = { how: 'rs', h: c.h };
+        else if (slow && dp >= ST.BARO_SUP) r = { how: 'rb', h: Math.max(c.h, dp * ST.M_PER_HPA) };
+        else if (slow && c.h >= ST.RISE_BIG_M) r = { how: 'r', h: c.h };
+        else if (ts - c.ts > ST.CONFIRM_MS) D.cand = null;
+      }
+      if (!r && D.hasBaro && D.realSteps() >= 2 && ts - D.t0 >= 8000) {
+        const dp = D.drop(ts - 8000, ts - 5000, ts);
+        if (dp >= ST.BARO_STEP) r = { how: 'bs', h: dp * ST.M_PER_HPA };
+      }
+    }
+    if (r) { D.done = true; r.h = Math.round(r.h * 100) / 100; }
+    return r;
+  };
+  return D;
+}
+const stand = makeStand();
+let standWin = '';     // 지금 감지 중인 광고 (바뀌면 감지기를 새로 시작)
+const HOW = { s: '걸음', rs: '몸 올라감+걸음', rb: '몸 올라감+기압', bs: '기압+걸음', r: '몸 올라감', m: '앉아서 움직임' };
+
+// 플러터 앱이 센서 값을 넣어주는 통로
+window.nativeMotion = (x, y, z) => { if (!S) return; gotSensor = true; if (!sensing) beginLoop(); onSample(x, y, z); };
+window.nativeMotionBatch = arr => { if (!S) return; gotSensor = true; if (!sensing) beginLoop(); const t0 = Date.now(); arr.forEach((a, i) => onSample(a[0], a[1], a[2], t0 - (arr.length - 1 - i) * 50)); }; // 0.05초 간격으로 모아 온 값
+
+const IS_APP = /SeniupApp/.test(navigator.userAgent); // 안드로이드 설치 앱: 센서 값은 앱이 직접 넘겨줘요
+function onDeviceMotion(e) {
+  if (IS_APP) return;
+  const a = e.accelerationIncludingGravity || e.acceleration;
+  if (!a || a.x == null) return;
+  gotSensor = true;
+  onSample(a.x, a.y, a.z);
+}
+
+async function startTrial() {
+  if (!sensing) { await startSensing(); if (!sensing) return; }
+  const n = new Date(), t = `${pad(n.getHours())}:${pad(n.getMinutes())}:${pad(n.getSeconds())}`;
+  trial = { t, n: '발표 시연', ad: 30, until: Date.now() + 30000, trial: true };
+  standWin = ''; renderTrial(); renderStatus(); renderHome();
+  toast('시연을 시작했어요. 휴대폰을 들고 천천히 일어나 보세요', 5000);
+}
+function stopTrial() { trial = null; renderTrial(); renderStatus(); closeModal('standModal'); }
+function renderTrial() {
+  const on = !!trial && Date.now() < trial.until;
+  if (!$('trialBtn')) return;
+  $('trialBtn').style.display = on ? 'none' : 'flex';
+  $('trialStop').style.display = on ? 'flex' : 'none';
+  $('trialSub').textContent = on ? '지금 감지 중이에요. 휴대폰을 손에 쥐고 팔걸이를 짚고 천천히 일어나세요.' : '버튼을 누르면 지금부터 30초짜리 광고가 나온 것처럼 감지해요. 휴대폰을 들고 천천히 일어나 보세요.';
+}
+
+async function startSensing(auto = false) {
+  if (window.__native || IS_APP) { beginLoop(); return; }
+  if (!auto) {
+    try {
+      if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+        const r = await DeviceMotionEvent.requestPermission();
+        if (r !== 'granted' && /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) { // 아이폰만 허용이 꼭 필요해요 (안드로이드 크롬은 그대로 진행)
+          $('demoBtn').style.display = 'flex';
+          ask('센서 허용이 필요해요', '움직임을 알려면 휴대폰의 동작 센서를 써야 해요. 다시 시작 버튼을 누르고 "허용"을 눌러 주세요. 허용 창이 안 뜨면 휴대폰 설정 > 브라우저(사파리) > 동작 및 방향 접근을 켜 주세요.', '알겠어요', () => {}, true);
+          return;
+        }
+      }
+    } catch (e) {}
+    askNotifyPermission();
+  }
+  window.removeEventListener('devicemotion', onDeviceMotion);
+  window.addEventListener('devicemotion', onDeviceMotion);
+  beginLoop();
+  setTimeout(() => { if (!gotSensor) $('demoBtn').style.display = 'flex'; }, 2500);
+  if (!auto) setTimeout(() => { if (!gotSensor) toast('이 기기에서는 움직임 센서를 찾지 못했어요. 체험 버튼으로 해보세요'); }, 2600);
+}
+function askNotifyPermission() {
+  if ('Notification' in window && Notification.permission === 'default' && S.settings.notify) {
+    try { Notification.requestPermission(); } catch (e) {}
+  }
+}
+
+function beginLoop() {
+  if (sensing || !S) return; // 로그인 전에는 감지하지 않음
+  sensing = true; lastMoveTs = Date.now();
+  store.setItem(KEY + '.autostart', '1');
+  // 휴대폰 앱: 감지는 안드로이드 서비스가 맡아요 (앱을 꺼도 계속). 기록은 1초마다 nativeTick으로 들어와요
+  if (native('BgChannel')) {
+    svc = true; syncNative(); bgPost('start');
+    // 처음 한 번: 걸음 센서용 '신체 활동' 허용 묻기 (거절해도 가속도로 걸음을 세요)
+    if (!store.getItem(KEY + '.askedSteps')) { store.setItem(KEY + '.askedSteps', '1'); bgPost('askSteps'); }
+  }
+  else loopId = setInterval(tick, 1000);
+  renderStatus();
+}
+
+// 1초마다: 그 1초 동안의 흔들림 세기로 '움직임'인지 판단
+function tick() {
+  grantDue();
+  const n = samples.length;
+  const level = n ? samples.reduce((a, b) => a + b, 0) / n : 0; // 1초 평균 ENMO (mg)
+  const steps = secSteps;
+  samples = []; secSteps = 0;
+  liveLevel = level;
+  const now = new Date(), h = now.getHours(), d = day();
+  // 방송 시간이 아니면 감지·크레딧·알림 모두 쉬어요 (체험 버튼을 누른 10초는 예외)
+  const b = onAirAt(now) || (demoOn() ? { t: 'demo', n: '체험' } : null);
+  if (!b) {
+    if (standWin && standWin !== 'demo') {
+      const a = (d.ads || {})[standWin];
+      closeModal('standModal');
+      if (a && !a.stood) {
+        const n = nextBroadcast();
+        toast(`괜찮아요 ${n ? `다음 광고 ${n.tomorrow ? '내일 ' : ''}${hm(n.t)}에 ` : '다음 광고 때 '}다시 해 봐요`, 6000);
+      }
+    }
+    standWin = '';
+    wasStill = true; lastMoveTs = Date.now(); liveMoving = false;
+    renderStatus();
+    if (cur === 'home' && now.getSeconds() % 10 === 0) renderHome();
+    if ($('tv').classList.contains('show')) renderTv();
+    return;
+  }
+  const moving = level >= SENS[S.settings.sens] || steps > 0;
+  liveMoving = moving;
+  // 🧍 광고가 새로 시작됐으면 일어나기 감지를 새로 시작하고 안전 안내를 보여줘요
+  const nowTs = Date.now();
+  if (b.t !== standWin) {
+    standWin = b.t; stand.reset(nowTs);
+    if (b.t !== 'demo') { adSeen(b.t, nowTs); openStandGuide(b); }
+  }
+  stand.second(level >= ST.SIT_MG || steps > 0);
+  const st = stand.check(nowTs, S.settings.standMode);
+  if (st) onStood(b.t, nowTs, st.how, st.h);
+
+  if (moving) {
+    const stillFor = (Date.now() - lastMoveTs) / 1000;
+    if (wasStill && stillFor >= STILL_FOR_ALERT) {
+      notify('움직임이 감지됐어요!', `${fmtMin(Math.round(stillFor / 60))} 쉬고 움직이셨네요. 잘하셨어요.`);
+      d.idle.push([lastMoveTs, Date.now()]);
+    }
+    wasStill = false; nudged = false;
+    lastMoveTs = Date.now();
+    accrue(d, h, 1, steps, b.t);
+  } else {
+    const stillFor = (Date.now() - lastMoveTs) / 1000;
+    if (stillFor > 30) wasStill = true;
+    if (S.settings.nudge && !nudged && stillFor >= S.settings.nudge * 60) {
+      nudged = true;
+      notify('잠깐 일어나 볼까요?', `${fmtMin(S.settings.nudge)} 동안 움직임이 없었어요. 광고 시간에 일어나시면 크레딧을 드려요.`);
+    }
+  }
+  if (moving || now.getSeconds() % 10 === 0) save();
+  renderStatus();
+  if (cur === 'home') renderHome();
+  if ($('tv').classList.contains('show')) renderTv();
+}
+
+// 움직인 시간(초)과 걸음 수를 기록하고 크레딧로 바꿈 — 화면 감지와 안드로이드 백그라운드 기록 모두 여기로 들어와요
+function accrue(d, h, sec, steps, wid) {
+  steps = Math.max(0, Math.round(steps || 0));
+  d.sec[h] += sec; d.carrySec += sec;
+  if (wid) { d.bc = d.bc || {}; d.bc[wid] = (d.bc[wid] || 0) + sec; } // 방송별 움직인 시간
+  if (!d.st) d.st = Array(24).fill(0);
+  d.steps = (d.steps || 0) + steps; d.st[h] += steps; d.carrySteps = (d.carrySteps || 0) + steps;
+  // 움직임 시간은 기록만 해요 (크레딧 없음)
+  let gain = 0;
+  while (d.carrySec >= 60) { d.carrySec -= 60; gain++; }
+  while (d.carrySteps >= STEPS_PER_P) { d.carrySteps -= STEPS_PER_P; gain++; }
+  const before = d.earned;
+  gain = Math.max(0, Math.min(gain, DAILY_CAP - d.earned));
+  if (gain > 0) { d.earned += gain; d.pending += gain; d.earn[h] += gain; }
+  if (before < DAILY_CAP && d.earned >= DAILY_CAP && d === day()) notify('오늘 크레딧을 다 모았어요!', `움직임 크레딧 ${DAILY_CAP}P를 모두 모았어요. 내 크레딧에 저절로 들어갔어요.`);
+}
+
+/* ================== 🧍 일어나기 기록 · 크레딧 ================== */
+const stands = d => Object.values(d.ads || {}).filter(a => a.stood).length;
+const slotTs = (t, ts) => { const x = new Date(ts); const [h, m] = t.split(':').map(Number); x.setHours(h, m, 0, 0); return x.getTime(); };
+// 광고 시간이 시작됐다는 기록 (노출) — 편집자 화면의 참여율 계산에 써요
+function adSeen(t, ts) {
+  const d = day(dkey(new Date(ts)));
+  d.ads = d.ads || {};
+  if (!d.ads[t]) { d.ads[t] = { seen: ts, mode: S.settings.standMode }; save(); }
+}
+function onStood(t, ts, how, h) {
+  const recent = Date.now() - ts < 15000;
+  if (t === 'demo') { toast(`일어나셨어요! (${HOW[how]}) — 체험이라 크레딧은 없어요`, 5000); speak('일어나셨어요! 잘하셨어요'); closeModal('standModal'); return; }
+  const d = day(dkey(new Date(ts)));
+  d.ads = d.ads || {};
+  const a = d.ads[t] || (d.ads[t] = { seen: ts, mode: S.settings.standMode });
+  if (a.stood) return;
+  a.stood = ts; a.how = how; a.h = h || 0;
+  a.lat = Math.max(0, Math.round((ts - slotTs(t, ts)) / 1000)); // 광고 시작부터 몇 초 만에 일어났는지
+  const isTrial = !!(trial && trial.t === t) || !!a.trial;
+  const first = isTrial || !(d.standP > 0); a.cr = first ? STAND_P : 0; // 크레딧은 하루 1번만 (발표 시연은 매번)
+  if (first) { d.standP = (d.standP || 0) + STAND_P; a.crAt = ts + CREDIT_DELAY; } // 일어난 뒤 30초가 지나면 크레딧이 들어와요
+  if (isTrial) a.trial = 1;
+  save();
+  if (!recent) return;
+  closeModal('standModal');
+  const n = stands(d), msg = first ? `일어나셨어요! ${CREDIT_DELAY / 1000}초 뒤에 ${fmt(STAND_P)}크레딧이 들어와요` : `일어나셨어요! 오늘 ${n}번째예요. 크레딧은 하루 한 번만 드려요`;
+  toast(msg, 6000); speak(msg); renderStatus(); renderHome();
+  if (document.hidden) notify('일어나셨어요!', first ? `${CREDIT_DELAY / 1000}초 뒤에 크레딧이 들어와요` : `오늘 ${n}번 일어나셨어요`);
+}
+const CREDIT_DELAY = 30000; // 움직임을 알아본 뒤 크레딧을 주기까지 (30초)
+// 기다리는 중인 크레딧 (가장 먼저 들어올 것)
+function waitingCredit() {
+  let w = null;
+  Object.values(S.days).forEach(d => Object.values(d.ads || {}).forEach(a => { if (a.crAt && !a.crDone && (!w || a.crAt < w.crAt)) w = a; }));
+  return w;
+}
+// 30초가 지난 크레딧을 넣어 줘요 (1초마다 확인)
+function grantDue() {
+  if (!S) return;
+  let got = 0, wasTrial = false;
+  Object.values(S.days).forEach(d => Object.values(d.ads || {}).forEach(a => {
+    if (a.crAt && !a.crDone && Date.now() >= a.crAt) {
+      a.crDone = 1; d.pending += a.cr; d.earn[new Date(a.crAt).getHours()] += a.cr; got += a.cr; if (a.trial) wasTrial = true;
+    }
+  }));
+  if (!got) return;
+  save();
+  celebrate(got);
+  const msg = `${fmt(got)}크레딧이 들어왔어요!`;
+  toast(`${msg} (내 크레딧 ${fmt(S.points)})`, 6000); speak(msg);
+  try { const ch = native('NotifyChannel'); if (ch) ch.postMessage('{}'); else if (navigator.vibrate) navigator.vibrate(300); } catch (e) {}
+  if (wasTrial) setTimeout(() => { trial = null; renderTrial(); renderStatus(); }, 2500);
+  renderStatus(); if (cur === 'home') renderHome();
+}
+
+/* ================== 방송 시간 (운영자 시간표) ================== */
+const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+const minToT = m => `${pad(Math.floor(m / 60) % 24)}:${pad(m % 60)}`;
+function hm(t) { const [h, m] = t.split(':').map(Number); return (h < 12 ? (h === 0 ? '밤 12' : (h < 6 ? '새벽 ' : '오전 ') + h) : h === 12 ? '낮 12' : (h < 18 ? '오후 ' : h < 22 ? '저녁 ' : '밤 ') + (h - 12)) + '시' + (m ? ` ${m}분` : ''); }
+// '오전 9시 ~ 10시'처럼 같은 때(오전·저녁…)면 끝 시간 앞말은 줄임
+function hmRange(t, min) { const a = hm(t), b = hm(minToT(toMin(t) + min)), p = a.split(' ')[0] + ' '; return `${a} ~ ${b.startsWith(p) ? b.slice(p.length) : b}`; }
+const nowMin = (t = new Date()) => t.getHours() * 60 + t.getMinutes();
+// 지금 방송 중인 편 (자정을 넘기는 방송도 계산)
+let trial = null; // 발표 시연: 지금부터 30초를 광고 시간처럼
+function onAirAt(t = new Date()) {
+  if (trial) { if (Date.now() < trial.until) return trial; trial = null; renderTrial(); }
+  const m = nowMin(t);
+  const sec = m * 60 + t.getSeconds(), DAY = 86400; // 광고 길이(30초) 동안만 감지해요
+  return ADS.find(b => { const s = toMin(b.t) * 60, e = s + b.ad; return (sec >= s && sec < e) || (sec + DAY >= s && sec + DAY < e); }) || null;
+}
+function leftSec(b, now = Date.now()) { return Math.max(0, Math.ceil((adEnd(b, now) - now) / 1000)); }
+// '2시간 35분 뒤', '12분 뒤'
+function inText(min) { const h = Math.floor(min / 60), m = min % 60; return min <= 0 ? '곧' : `${h ? h + '시간 ' : ''}${m ? m + '분 ' : ''}뒤`; }
+function nextBroadcast(t = new Date()) {
+  const m = nowMin(t), list = ADS.slice().sort((a, b) => toMin(a.t) - toMin(b.t));
+  if (!list.length) return null;
+  const n = list.find(b => toMin(b.t) > m);
+  return n ? { ...n, tomorrow: false, inMin: toMin(n.t) - m } : { ...list[0], tomorrow: true, inMin: toMin(list[0].t) + 1440 - m };
+}
+let demoUntil = 0;
+const demoOn = () => Date.now() < demoUntil;
+
+/* ================== 휴대폰 앱의 방송 시간 감지 (안드로이드) ================== */
+let svc = false, bgStatus = {}, lastRestart = 0, nativeOnAir = '';
+function bgPost(cmd, data) {
+  const ch = native('BgChannel');
+  if (!ch) return false;
+  ch.postMessage(JSON.stringify({ cmd, data: data || null }));
+  return true;
+}
+// 설정과 방송 시간표를 안드로이드에 알려줌 (off: 로그아웃할 때 — 알람·감지 모두 멈춤)
+function syncNative(off = false) {
+  if (!S && !off) return;
+  bgPost('config', off ? { phone: '', alarmsOn: false, alarms: [], guardian: '', safetyOn: false } : {
+    sens: S.settings.sens, notify: S.settings.notify, nudge: S.settings.nudge, alarmsOn: S.settings.alarmsOn, standMode: S.settings.standMode,
+    guardian: digits(S.settings.guardian), safetyOn: !!S.settings.safety,
+    alarms: ADS.map(b => ({ t: b.t, min: 1, n: b.n })), phone: currentPhone(),
+  });
+}
+// 앱이 알려주는 상태: 서비스가 도는지, 정확한 알림·절전 예외 허용 여부
+window.onBgStatus = st => {
+  bgStatus = st || {};
+  if (st && st.legacy && sensing && !loopId) { svc = false; loopId = setInterval(tick, 1000); } // 서비스를 못 켜면 화면이 켜져 있을 때만 감지
+  if (cur === 'settings' && S) { renderBgRows(); renderSafety(); }
+  if (cur === 'home' && S) renderBroadcast();
+};
+// 안드로이드 서비스가 1초마다 넘겨주는 기록 합치기 (방송 시간에 감지한 것만 들어와요)
+window.nativeTick = o => {
+  if (!S || !o) return;
+  gotSensor = true;
+  const rows = o.rows || [], events = o.events || [];
+  rows.forEach(([dk, h, sec, en, wid]) => { if (sec > 0 && h >= 0 && h < 24) accrue(day(dk), h, sec, en, wid); });
+  events.forEach(e => {
+    if (e.type === 'rise') {
+      day(dkey(new Date(e.b))).idle.push([e.a, e.b]);
+      if (Date.now() - e.b < 10000) notify('움직임이 감지됐어요!', `${fmtMin(Math.round((e.b - e.a) / 60000))} 쉬고 움직이셨네요. 잘하셨어요.`);
+    } else if (e.type === 'ad') { adSeen(e.t, e.ts);
+      if (Date.now() - e.ts < 20000 && !document.hidden) openStandGuide(ADS.find(b => b.t === e.t) || { n: '' });
+    } else if (e.type === 'stand') { onStood(e.t, e.ts, e.how, e.h);
+    } else if (e.type === 'safety') { // 안부 문자를 보냈거나 실패한 기록
+      S.safetyLog.unshift({ ts: e.ts, last: e.last, ok: !!e.ok, error: e.error || '' });
+      S.safetyLog = S.safetyLog.slice(0, 30);
+    }
+  });
+  nativeOnAir = o.onAir || '';
+  liveLevel = o.running ? (o.live || 0) : 0;
+  liveMoving = !!(o.running && o.moving);
+  if (o.lastMoveTs) lastMoveTs = o.lastMoveTs;
+  if (o.moving) nudged = false;
+  // 방송 중 앱 화면이 켜져 있을 때의 '오래 앉아 있으면' 알림 (화면이 꺼져 있을 땐 안드로이드가 알려줘요)
+  const stillFor = (Date.now() - lastMoveTs) / 1000;
+  if (o.running && !o.moving && S.settings.nudge && !nudged && stillFor >= S.settings.nudge * 60) {
+    nudged = true;
+    notify('잠깐 일어나 볼까요?', `${fmtMin(S.settings.nudge)} 동안 움직임이 없었어요. 광고 시간에 일어나시면 크레딧을 드려요.`);
+  }
+  // 방송 중인데 서비스가 멈춰 있으면 다시 켜기 (10초에 한 번만)
+  if (o.onAir && !o.running && svc && sensing && Date.now() - lastRestart > 10000) { lastRestart = Date.now(); bgPost('start'); }
+  if (rows.length || events.length) save();
+  renderStatus();
+  if (cur === 'home') renderHome();
+  if ($('tv').classList.contains('show')) renderTv();
+};
+// 방송 시작 알림을 눌러서 앱을 열었을 때
+window.onBroadcastAlarm = o => {
+  if (!S || !o) return;
+  ['onbModal', 'askModal', 'exModal'].forEach(closeModal);
+  go('home');
+  if (!sensing) beginLoop();
+  const b = onAirAt();
+  if (b) openStandGuide(b);
+  else toast(`${o.name} 시간은 지나갔어요. 다음 광고 때 다시 일어나 봐요!`, 6000);
+};
+// 홈: 오늘 방송 시간표와 방송별 움직인 시간
+function renderBroadcast() {
+  const d = day(), m = nowMin(), cur0 = onAirAt();
+  const list = ADS.slice().sort((a, b) => toMin(a.t) - toMin(b.t));
+  $('bcList').innerHTML = list.map(b => {
+    const s = toMin(b.t), a = (d.ads || {})[b.t];
+    const on = cur0 === b, done = !on && m >= s; // 오늘 이미 지나간 광고
+    const state = a && a.stood ? `<b class="plus">일어남${a.cr ? ` +${fmt(a.cr)}` : ''}${a.lat != null ? `<br><small class="muted">${a.lat}초 만에</small>` : ''}</b>`
+      : on ? `<b class="onair-tag">지금 일어나세요!</b>` : done ? '<b class="muted">지나갔어요</b>' : '<b class="muted">예정</b>';
+    return `<li class="${on ? 'onair' : ''}"><span><b>${hm(b.t)}</b><br>${b.n}</span>${state}</li>`;
+  }).join('') || '<li class="muted" style="display:block">정해진 광고 시간이 없어요</li>';
+  const n = nextBroadcast();
+  $('bcNext').textContent = cur0 ? `지금이에요! 휴대폰을 들고 일어나세요 (${leftSec(cur0)}초 남음)`
+    : n ? `${n.tomorrow ? '내일 ' : ''}${hm(n.t)} · ${inText(n.inMin)}` : '정해진 광고 시간이 없어요';
+  const stood = list.filter(b => ((d.ads || {})[b.t] || {}).stood).length;
+  $('bcSum').textContent = stood ? `오늘 광고 때 ${stood}번 일어나셨어요${d.standP ? ` · 오늘 +${fmt(STAND_P)}크레딧 받음` : ''}` : `광고가 나올 때 일어나시면 하루 한 번 +${fmt(STAND_P)}크레딧`;
+  const app = !!native('BgChannel');
+  $('bcWarn').style.display = app && bgStatus.exact === false && bgStatus.battery === false ? 'block' : 'none';
+}
+// 설정: 방송 시간표 (운영자가 정한 시간, 보기만 해요)
+function renderSchedule() {
+  $('schedList').innerHTML = ADS.slice().sort((a, b) => toMin(a.t) - toMin(b.t)).map(b =>
+    `<li><span><b>${hm(b.t)}</b><br>${b.n}</span><span class="muted">광고 ${b.ad}초<br>광고 동안 감지</span></li>`).join('');
+}
+function renderBgRows() {
+  const app = !!native('BgChannel');
+  $('exactRow').style.display = app && bgStatus.exact === false ? 'block' : 'none';
+  $('batteryRow').style.display = app && bgStatus.battery === false ? 'block' : 'none';
+  $('notifRow').style.display = app && bgStatus.notif === false ? 'block' : 'none';
+  $('stepRow').style.display = app && bgStatus.stepSensor && bgStatus.stepPerm === false ? 'block' : 'none';
+  $('permCard').style.display = ['notifRow', 'exactRow', 'batteryRow', 'stepRow'].some(id => $(id).style.display === 'block') ? 'block' : 'none';
+  $('bgWebNote').style.display = app ? 'none' : 'block';
+}
+
+// 앉았다 일어나는 가속도 모양 (0.05초 간격): 가만히 1초 → 1.5초 동안 D m 올라감(최소 저크 곡선) → 1초 멈춤 → 걸음
+function standSignal(D = 0.5, T = 1.5, walkSec = 3) {
+  const out = [], dt = 0.05;
+  for (let t = 0; t < 1; t += dt) out.push([0.1, G, 0.2]);
+  for (let t = 0; t < T; t += dt) { const u = t / T; out.push([0.1, G + D / (T * T) * (60 * u - 180 * u * u + 120 * u ** 3), 0.2]); }
+  for (let t = 0; t < 1; t += dt) out.push([0.1, G, 0.2]);
+  for (let t = 0; t < walkSec; t += dt) out.push([0.3, G + 2.2 * Math.sin(2 * Math.PI * 1.6 * t), 0.2]);
+  return out;
+}
+function demoShake() {
+  if (!sensing) beginLoop();
+  demoUntil = Date.now() + 12000; // 체험 10초는 광고 시간이 아니어도 '일어나기'가 어떻게 잡히는지 보여줘요 (크레딧은 없어요)
+  toast('휴대폰을 들고 일어나는 것처럼 체험해요');
+  const sig = standSignal();
+  let i = 0;
+  const id = setInterval(() => {
+    for (let k = 0; k < 5 && i < sig.length; k++, i++) onSample(...sig[i], Date.now() - (4 - k) * 50);
+    if (i >= sig.length) clearInterval(id);
+  }, 250);
+}
+
+/* ================== 알림 · 소리 ================== */
+function speak(text, force = false) {
+  if (!S || (!S.settings.voice && !force)) return; // 로그인 전에는 설정이 없음 · 안내 '소리로 듣기'는 설정과 상관없이 읽어요
+  const ch = native('TtsChannel');
+  if (ch) return ch.postMessage(text);
+  try {
+    if (!('speechSynthesis' in window)) return;
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ko-KR'; u.rate = 0.9;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function notify(title, body) {
+  if (!S || !S.settings.notify) return;
+  toast(`${title} ${body}`, 6000);
+  speak(`${title} ${body}`);
+  const ch = native('NotifyChannel');
+  if (ch) return ch.postMessage(JSON.stringify({ title, body }));
+  try { if ('Notification' in window && Notification.permission === 'granted' && document.hidden) new Notification(title, { body }); } catch (e) {}
+  try { if (navigator.vibrate) navigator.vibrate([300, 150, 300]); } catch (e) {}
+}
+let toastT;
+function toast(msg, ms = 4000) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms);
+}
+let celT;
+function celebrate(p) {
+  $('celebrateTxt').textContent = `+${fmt(p)}`;
+  const c = $('celebrate'); c.classList.remove('show'); void c.offsetWidth; c.classList.add('show');
+  clearTimeout(celT); celT = setTimeout(() => c.classList.remove('show'), 1500);
+}
+
+/* ================== 크레딧 받기 ================== */
+function collect() {
+  const p = totalPending();
+  if (!p) { toast('조금 더 움직이면 크레딧이 쌓여요'); return; }
+  Object.values(S.days).forEach(d => { d.pending = 0; });
+  S.points += p;
+  addLedger('earn', p, '쌓인 크레딧 받기 (일어나기·움직임)');
+  save(); celebrate(p); speak(`${p}크레딧을 받았어요`);
+  renderHome();
+}
+function attend() { return; // 사업계획서 기준: 출석 크레딧 없음
+
+  const k = todayKey();
+  if (S.attend.includes(k)) return;
+  S.attend.push(k); S.attend = S.attend.slice(-400);
+  S.points += ATTEND_P;
+  addLedger('attend', ATTEND_P, '출석 체크');
+  save(); celebrate(ATTEND_P);
+  toast(`출석했어요! ${streak()}일째 이어서 출석 중이에요`);
+  speak(`출석했어요. ${ATTEND_P}크레딧을 받았어요`);
+  renderHome();
+}
+function streak() {
+  let n = 0; const d = new Date();
+  while (S.attend.includes(dkey(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function goalBonus() { return; // 사업계획서 기준: 목표 크레딧 없음
+
+  const k = todayKey();
+  if (S.goalDone.includes(k) || stands(day()) < S.settings.goalStand) return;
+  S.goalDone.push(k); S.goalDone = S.goalDone.slice(-400);
+  S.points += GOAL_P;
+  addLedger('bonus', GOAL_P, '하루 목표 달성');
+  save(); celebrate(GOAL_P); speak(`목표를 채웠어요. ${GOAL_P}크레딧을 받았어요`);
+  renderHome();
+}
+
+/* ================== 전환 ================== */
+let exAmt = 1;
+function openExchange() {
+  if (S.points < TICKET) { toast(`${fmt(TICKET)}크레딧부터 바꿀 수 있어요. 지금 ${fmt(S.points)}크레딧, ${fmt(TICKET - S.points)}크레딧 더 모으면 돼요`); return; }
+  exAmt = 1; renderEx(); $('exModal').classList.add('show');
+}
+function closeModal(id) { $(id).classList.remove('show'); }
+function stepEx(s) { exAmt = Math.max(1, Math.min(Math.floor(S.points / TICKET), exAmt + s)); renderEx(); }
+function renderEx() {
+  $('exAmt').textContent = exAmt + '장';
+  $('exAfter').textContent = `${fmt(exAmt * TICKET)}크레딧을 써요 · 남는 크레딧 ${fmt(S.points - exAmt * TICKET)}`;
+}
+function doExchange() {
+  const c = exAmt * TICKET;
+  if (c > S.points) return;
+  S.points -= c; S.local += exAmt;
+  addLedger('exchange', -c, `운동 티켓 ${exAmt}장으로 바꿈`);
+  save(); closeModal('exModal');
+  toast(`운동 티켓 ${exAmt}장으로 바꿨어요`); speak(`운동 티켓 ${exAmt}장으로 바꿨어요`);
+  renderReward();
+}
+
+/* ================== 확인창 ================== */
+function ask(title, body, okText, onOk, single = false) {
+  $('askCancel').style.display = single ? 'none' : 'flex';
+  $('askTitle').textContent = title; $('askBody').textContent = body;
+  const b = $('askOk'); b.textContent = okText;
+  b.onclick = () => { closeModal('askModal'); onOk(); };
+  $('askModal').classList.add('show');
+}
+
+/* ================== TV 모드 ================== */
+async function openTv() {
+  if (!sensing) { await startSensing(); if (!sensing) return; }
+  $('tv').classList.add('show'); keepScreenOn(true); renderTv();
+}
+function closeTv() { $('tv').classList.remove('show'); keepScreenOn(false); }
+function renderTv() {
+  const now = new Date(), d = day();
+  $('tvClock').textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  $('tvDate').textContent = `${now.getMonth() + 1}월 ${now.getDate()}일 ${'일월화수목금토'[now.getDay()]}요일`;
+  const b = onAirAt(), moving = sensing && !!b && liveMoving;
+  $('tvDot').className = 'dot ' + (!b ? '' : moving ? 'move' : 'on');
+  const n = nextBroadcast();
+  const a = b && (d.ads || {})[b.t];
+  $('tvState').textContent = !b ? `다음 광고 ${n ? hm(n.t) : ''}` : a && a.stood ? '일어나셨어요! 잘하셨어요' : '광고 시간이에요! 휴대폰 들고 일어나세요';
+  $('tvMin').textContent = stands(d) + '번';
+  $('tvP').textContent = fmt(S.points);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && $('tv').classList.contains('show')) keepScreenOn(true); });
+
+/* ================== 가족에게 보내기 ================== */
+// 하루에 받은 크레딧: 움직임 + 일어나기 + 시설 방문 + 출석 + 목표 (k = 날짜 'YYYY-MM-DD')
+const dayP = (d, k) => { d = d || {}; return (d.earned || 0) + (d.standP || 0) + (d.visits || []).length * VISIT_P +
+  (k && S.attend.includes(k) ? ATTEND_P : 0) + (k && S.goalDone.includes(k) ? GOAL_P : 0); };
+function reportText() {
+  const d = day(), m = minutes(d), n = stands(d), ads = Object.keys(d.ads || {}).length;
+  const st = streak();
+  return `[Seniup] 오늘 광고 시간에 ${n}번 일어났어요${ads ? ` (알림 ${ads}번 중)` : ''}.` + (m ? ` ${fmtMin(m)} 움직였어요.` : '') +
+    ` 오늘 받은 크레딧 ${fmt(dayP(d, todayKey()))}` + (st ? `, 연속 출석 ${st}일째예요.` : '예요.');
+}
+async function shareReport() {
+  const text = reportText(), tel = (S.settings.guardian || '').replace(/[^0-9]/g, '');
+  if (tel) return openExternal(`sms:${tel}?body=${encodeURIComponent(text)}`);
+  if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  ask('가족 번호가 없어요', '설정에서 가족 전화번호를 넣으면 버튼 한 번으로 오늘 기록을 문자로 보낼 수 있어요.', '번호 넣으러 가기', () => { go('settings'); setTimeout(() => $('guardian').focus(), 300); });
+}
+function saveGuardian() {
+  const v = digits($('guardian').value);
+  if (v && !/^0\d{8,10}$/.test(v)) { toast('가족 번호를 다시 확인해 주세요 (예: 010-1234-5678)'); $('guardian').focus(); return; }
+  if (v && v === currentPhone()) { toast('내 번호 말고 가족 번호를 넣어 주세요'); $('guardian').focus(); return; }
+  S.settings.guardian = v ? fmtPhone(v) : '';
+  $('guardian').value = S.settings.guardian;
+  if (!v && S.settings.safety) { S.settings.safety = false; toast('가족 번호를 지워서 안부 문자도 껐어요'); }
+  else toast(v ? '가족 번호를 저장했어요' : '가족 번호를 지웠어요');
+  save(); syncNative(); renderSettings();
+}
+
+/* ================== 👪 안부 문자 (12시간 움직임이 없으면 가족에게) ================== */
+const SAFETY_HOURS = 12; // 안드로이드 코드(Safety.LIMIT_MS)와 같아요
+function whenText(ts) {
+  const t = new Date(ts), today = todayKey(), y = new Date(); y.setDate(y.getDate() - 1);
+  const dk = dkey(t), dayTxt = dk === today ? '오늘' : dk === dkey(y) ? '어제' : `${t.getMonth() + 1}월 ${t.getDate()}일`;
+  return `${dayTxt} ${hm(pad(t.getHours()) + ':' + pad(t.getMinutes()))}`;
+}
+function enableSafety() {
+  if (!validGuardian()) {
+    toast('먼저 가족 전화번호를 넣어 주세요'); $('guardian').focus(); return;
+  }
+  ask('안부 문자를 켤까요?', `휴대폰에서 ${SAFETY_HOURS}시간 넘게 움직임이 확인되지 않으면 이 휴대폰에서 ${S.settings.guardian} 번호로 안부 문자를 보내요. 보내기 1시간 전에 먼저 '괜찮으세요?' 알림을 드려요. 문자 요금이 들 수 있어요.`, '켜기', () => {
+    S.settings.safety = true; save(); syncNative();
+    bgPost('askSafetyPerms'); // 문자 보내기·신체 활동(걸음 수) 허용 창
+    renderSettings(); toast('안부 문자를 켰어요');
+  });
+}
+const validGuardian = () => /^0\d{8,10}$/.test(digits(S.settings.guardian));
+function testSafety() {
+  if (!validGuardian()) { toast('먼저 가족 전화번호를 넣어 주세요'); return; }
+  ask('시험 문자를 보낼까요?', `${S.settings.guardian} 번호로 지금 시험 문자 1통을 보내요. 문자 요금이 들 수 있어요.`, '보내기', () => {
+    if (!bgPost('testSafety')) openExternal(`sms:${digits(S.settings.guardian)}?body=${encodeURIComponent('[Seniup 시험 문자] 안부 문자 시험이에요.')}`);
+  });
+}
+const SAFETY_ERR = { denied: '문자 보내기 권한이 없어요. 아래 버튼으로 허용해 주세요', no_sms: '이 기기는 문자를 보낼 수 없어요 (유심 확인)', no_guardian: '가족 번호를 먼저 넣어 주세요', failed: '문자를 보내지 못했어요. 잠시 뒤 다시 해 주세요' };
+window.onSafetyTest = r => { toast(r === 'ok' ? '시험 문자를 보냈어요. 가족에게 잘 왔는지 물어보세요' : SAFETY_ERR[r] || SAFETY_ERR.failed, 6000); bgPost('status'); };
+function renderSafety() {
+  const app = !!native('BgChannel'), on = !!S.settings.safety;
+  $('safetyInfo').innerHTML = !on ? '' : app
+    ? (bgStatus.lastAlive ? `마지막 움직임 확인: <b>${whenText(bgStatus.lastAlive)}</b>` : '움직임을 확인하는 중이에요')
+    : '안부 문자는 휴대폰 앱(APK)에서만 보내져요.';
+  $('safetyInfo').style.display = on ? 'block' : 'none';
+  $('safetyPerm').style.display = app && on && bgStatus.smsPerm === false ? 'block' : 'none';
+  $('safetyTest').style.display = on ? 'flex' : 'none';
+  const log = S.safetyLog || [];
+  $('safetyLog').innerHTML = log.slice(0, 5).map(l => `<li><span>${whenText(l.ts)}</span><b class="${l.ok ? 'plus' : 'minus'}">${l.ok ? '안부 문자 보냄' : '보내지 못함'}</b></li>`).join('');
+  $('safetyLog').style.display = log.length ? 'block' : 'none';
+}
+
+
+/* ================== 화면 이동 ================== */
+const LOGO = '<svg class="wm" viewBox="-2 18 298 92" role="img" aria-label="Seniup"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M42 37 C38 31 31 28 24 28 C14 28 7 34 7 43 C7 53 15 57 24 60 C33 63 41 67 41 77 C41 86 34 92 24 92 C16 92 9 89 6 83"/><g transform="translate(-4 0)"><path d="M67 74 H103 A18 18 0 1 0 98 87"/></g><g transform="translate(-8 0)"><path d="M128 92 V56 M128 72 C128 61 135 56 145 56 C155 56 161 62 161 72 V92"/></g><g transform="translate(-12 0)"><path d="M186 56 V92"/></g><g transform="translate(-19 0)"><path d="M214 28 V72 C214 85 221 92 232 92 C243 92 250 85 250 72 M250 28 V92"/></g></g><circle cx="174" cy="29" r="9" fill="currentColor"/><g transform="translate(-34 0)"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M286 28 V70"/><path d="M286 37 C290 31 296 28 303 28 C313 28 320 34 320 43 C320 52 313 58 303 58 C296 58 290 55 286 50"/></g><circle cx="286" cy="91" r="9" fill="var(--logo-dot)"/></g></svg>';
+const TITLES = { home: LOGO, graph: '하루 움직임', reward: '크레딧 · 운동 수업', shops: '크레딧 · 운동 수업', settings: '설정' };
+let cur = 'home', hist = [];
+function go(s, push = true) {
+  if (s === 'shops') { go('reward', push); setTimeout(() => $('shopCard').scrollIntoView({ block: 'start' }), 50); return; }
+  if (s === cur) { window.scrollTo(0, 0); return; }
+  if (push) hist.push(cur);
+  cur = s;
+  document.querySelectorAll('.screen').forEach(e => e.classList.toggle('active', e.id === 's-' + s));
+  document.querySelectorAll('.tabbar button').forEach(b => b.classList.toggle('on', b.dataset.tab === s));
+  $('title').innerHTML = TITLES[s];
+  $('backBtn').style.display = s === 'home' ? 'none' : 'flex';
+  $('setBtn').style.display = s === 'settings' ? 'none' : 'flex';
+  if (s === 'home') hist = [];
+  if (s === 'graph') { graphOffset = 0; selHour = null; }
+  if (s === 'reward') { shopAll = false; cat = '전체'; $('shopQ').value = ''; } // 다시 들어오면 가까운 가게부터
+  render(); window.scrollTo(0, 0);
+}
+// 휴대폰 뒤로가기: 열린 창 → 이전 화면 순서로 닫기. 닫을 게 없으면 false
+function goBack() {
+  if (document.body.classList.contains('locked')) {
+    if ($('stepCode').style.display !== 'none') { backToPhone(); return true; }
+    return false;
+  }
+  // 열려 있는 창(안내·확인·크레딧 바꾸기 등)이 있으면 그 창부터 닫아요. 처음 안내는 끝까지 보도록 그대로 둬요
+  if ($('onbModal').classList.contains('show')) return true;
+  if (safeRequired && $('safeModal').classList.contains('show')) return true;
+  const open = [...document.querySelectorAll('.modal-bg.show')];
+  if (open.length) { closeModal(open[open.length - 1].id); return true; }
+  if (document.body.classList.contains('editor')) return false;
+  if ($('tv').classList.contains('show')) { closeTv(); return true; }
+  if (cur === 'home') return false;
+  go(hist.pop() || 'home', false); return true;
+}
+function render() { ({ home: renderHome, graph: renderGraph, reward: renderReward, shops: renderReward, settings: renderSettings, editor: renderEditor })[cur](); }
+
+/* ================== 렌더: 홈 ================== */
+function adEnd(b, now = Date.now()) {
+  if (b.trial) return b.until;
+  let e = slotTs(b.t, now) + b.ad * 1000;
+  if (e - now > 1440 * 60000 / 2) e -= 1440 * 60000; // 자정을 넘긴 광고
+  return e;
+}
+const mmss = ms => { const t = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(t / 60)}:${pad(t % 60)}`; };
+function renderAdLeft(b, live) {
+  const box = $('adLeft'), w = S && waitingCredit();
+  if (w) { box.className = 'adleft show credit'; $('adLeftLabel').textContent = '크레딧까지'; $('adLeftTime').textContent = `${Math.max(0, Math.ceil((w.crAt - Date.now()) / 1000))}초`; return; }
+  if (live && b && b.t !== 'demo') { box.className = 'adleft show'; $('adLeftLabel').textContent = '광고 남은 시간'; $('adLeftTime').textContent = mmss(adEnd(b) - Date.now()); return; }
+  box.className = 'adleft';
+}
+function renderStatus() {
+  const b = onAirAt() || (demoOn() ? { t: 'demo', n: '체험', min: 0 } : null);
+  const live = sensing && !!b;
+  const moving = live && liveMoving;
+  renderAdLeft(b, live);
+  $('dot').className = 'dot' + (live ? (moving ? ' move' : ' on') : '');
+  $('startBtn').style.display = sensing ? 'none' : 'flex';
+  const onAd = live && b.t !== 'demo' && !((day().ads || {})[b.t] || {}).stood;
+  $('guideBtn').style.display = onAd ? 'flex' : 'none';
+  $('nowBtns').style.display = !sensing || onAd || $('demoBtn').style.display === 'flex' ? 'flex' : 'none';
+  if (!sensing) { $('statusTitle').textContent = '시작하기를 눌러 주세요'; $('statusSub').textContent = '광고 시간이 되면 "일어나세요" 하고 알려드려요'; }
+  else if (!b) {
+    const n = nextBroadcast();
+    $('statusTitle').textContent = 'TV 편하게 보세요';
+    $('statusSub').textContent = '광고가 나오면 "일어나세요" 하고 알려드려요';
+  }
+  else {
+    const a = (day().ads || {})[b.t], left = '';
+    if (a && a.stood && a.crAt && !a.crDone) { $('statusTitle').textContent = '일어나셨어요!'; $('statusSub').textContent = `${Math.max(0, Math.ceil((a.crAt - Date.now()) / 1000))}초 뒤에 ${fmt(a.cr)}크레딧이 들어와요`; }
+    else if (a && a.stood) { $('statusTitle').textContent = '일어나셨어요!'; $('statusSub').textContent = '다음 광고 때 또 일어나 봐요'; }
+    else if (moving) { $('statusTitle').textContent = '움직이는 중이에요'; $('statusSub').textContent = '그대로 천천히 일어나 보세요' + left; }
+    else { $('statusTitle').textContent = '광고 시간이에요! 일어나세요'; $('statusSub').textContent = '휴대폰을 들고 팔걸이를 짚고 천천히' + left; }
+  }
+}
+function renderHome() {
+  const d = day();
+  const n = stands(d), g = S.settings.goalStand, pct = Math.min(100, Math.round(n / g * 100));
+  // 📅 출석·🎯 목표 크레딧은 누르지 않아도 저절로 받아요
+  if (S.onboarded && !S.attend.includes(todayKey())) attend();
+  if (n >= g && !S.goalDone.includes(todayKey())) goalBonus();
+  $('todayStand').textContent = n + '번';
+  $('goalMin').textContent = g + '번'; $('goalPct').textContent = n >= g ? '달성' : pct + '%'; $('goalBar').style.width = pct + '%';
+  $('myPts').textContent = fmt(S.points);
+  const hasAds = Object.values(S.days).some(x => x.ads && Object.values(x.ads).some(a => a.stood));
+  $('reportNudge').style.display = hasAds && (!S.reportAt || Date.now() - S.reportAt > 7 * 864e5) && (!S.firstAt || Date.now() - S.firstAt > 3 * 864e5) ? 'block' : 'none';
+  renderBroadcast(); renderVisits();
+}
+
+/* ================== 렌더: 원그래프 (화면 2) ================== */
+let graphOffset = 0, selHour = null;
+function shiftDay(n) { graphOffset = Math.min(0, graphOffset + n); selHour = null; renderGraph(); }
+function color(min) { return !min ? 'var(--d0)' : min < 5 ? 'var(--d1)' : min < 20 ? 'var(--d2)' : 'var(--d3)'; }
+function arc(cx, cy, r1, r2, a0, a1) {
+  const p = (r, a) => [(cx + r * Math.sin(a)).toFixed(2), (cy - r * Math.cos(a)).toFixed(2)];
+  const [x1, y1] = p(r2, a0), [x2, y2] = p(r2, a1), [x3, y3] = p(r1, a1), [x4, y4] = p(r1, a0);
+  return `M${x1},${y1} A${r2},${r2} 0 0 1 ${x2},${y2} L${x3},${y3} A${r1},${r1} 0 0 0 ${x4},${y4} Z`;
+}
+function graphDay() {
+  const dt = new Date(); dt.setDate(dt.getDate() + graphOffset);
+  return [dt, S.days[dkey(dt)] || emptyDay()];
+}
+function renderGraph() {
+  const [dt, d] = graphDay();
+  $('graphDate').textContent = graphOffset === 0 ? '오늘' : graphOffset === -1 ? '어제' : `${dt.getMonth() + 1}월 ${dt.getDate()}일`;
+  $('nextDay').disabled = graphOffset === 0;
+  const step = Math.PI * 2 / 24, gap = 0.012;
+  let svg = '';
+  for (let i = 0; i < 24; i++) {
+    const mm = Math.floor(d.sec[i] / 60);
+    svg += `<path class="seg ${selHour === i ? 'sel' : ''}" d="${arc(150, 150, 86, 130, i * step + gap, (i + 1) * step - gap)}" style="fill:${color(mm)}" onclick="pickHour(${i})"><title>${hourName(i)} ${mm}분</title></path>`;
+  }
+  [[0, '밤12시'], [6, '오전6시'], [12, '낮12시'], [18, '저녁6시']].forEach(([hh, t]) => {
+    const a = hh * step, x = 150 + 146 * Math.sin(a), y = 150 - 146 * Math.cos(a) + 6;
+    svg += `<text x="${x}" y="${y}" text-anchor="middle" font-size="16" font-weight="800" style="fill:var(--sub)">${t}</text>`;
+  });
+  $('donut').innerHTML = svg;
+  $('donutTotal').textContent = fmtMin(minutes(d));
+  $('donutP').textContent = fmt(dayP(d, dkey(dt))) + '크레딧 받음';
+  if (selHour === null) $('segDetail').textContent = '원의 조각을 누르면 그 시간을 알려드려요';
+  const peak = d.sec.indexOf(Math.max(...d.sec));
+  $('peakHour').textContent = d.sec[peak] >= 60 ? `${hourName(peak)} (${fmtMin(Math.floor(d.sec[peak] / 60))})` : '아직 없어요';
+  const li = (d.idle || []).reduce((m, x) => (x[1] - x[0] > m[1] - m[0] ? x : m), [0, 0]);
+  const tm = t => { const x = new Date(t); return `${hourName(x.getHours())} ${x.getMinutes()}분`; };
+  $('longIdle').textContent = li[1] ? `${tm(li[0])}부터 ${fmtMin(Math.round((li[1] - li[0]) / 60000))}` : '아직 없어요';
+  $('dayPoints').textContent = fmt(dayP(d, dkey(dt))) + '크레딧';
+  const rows = d.sec.map((s, i) => [i, Math.floor(s / 60)]).filter(([, m]) => m > 0);
+  const mx = Math.max(10, ...rows.map(r => r[1]));
+  $('hourRows').innerHTML = rows.length ? rows.map(([i, m]) =>
+    `<li><span>${hourName(i)}</span><div class="meter"><i style="width:${m / mx * 100}%"></i></div><b>${m}분${d.earn[i] ? ` · +${fmt(d.earn[i])}` : ''}</b></li>`).join('')
+    : '<li class="muted" style="display:block">이날은 아직 움직인 기록이 없어요</li>';
+}
+function pickHour(h) {
+  selHour = h;
+  const [, d] = graphDay(), m = Math.floor(d.sec[h] / 60);
+  renderGraph();
+  $('segDetail').textContent = `${hourName(h)}~${hourName((h + 1) % 24).replace(/^(오전|오후|저녁|새벽|낮|밤) /, '')} · ${m}분 움직임${d.earn[h] ? ` · +${fmt(d.earn[h])}크레딧` : ''}`;
+}
+
+/* ================== 렌더: 리워드 (화면 3) ================== */
+function renderReward() {
+  renderShops();
+  $('balance').textContent = fmt(S.points);
+  $('localBal').textContent = fmt(S.local) + '장';
+  const left = TICKET - (S.points % TICKET);
+  $('toTicket').textContent = S.points >= TICKET ? '지금 바꿀 수 있어요' : `${fmt(left)}크레딧 남음`;
+  $('ticketBar').style.width = Math.min(100, S.points / TICKET * 100) + '%';
+  $('visitPTxt').textContent = VISIT_P; $('ruleStand').textContent = STAND_P;
+  const days = [];
+  for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push(d); }
+  const vals = days.map(d => dayP(S.days[dkey(d)], dkey(d))), max = Math.max(10, ...vals);
+  $('weekBars').innerHTML = days.map((d, i) =>
+    `<div class="${i === 6 ? 'today' : ''}"><span>${vals[i]}</span><i style="height:${vals[i] / max * 75}%"></i>${i === 6 ? '오늘' : '일월화수목금토'[d.getDay()]}</div>`).join('');
+  $('ledger').innerHTML = S.ledger.length ? S.ledger.slice(0, 10).map(l => {
+    const t = new Date(l.t);
+    return `<li><div>${l.memo}<div class="muted">${t.getMonth() + 1}월 ${t.getDate()}일 ${hourName(t.getHours())} ${t.getMinutes()}분</div></div><span class="${l.amt > 0 ? 'plus' : 'minus'}">${l.amt > 0 ? '+' : ''}${fmt(l.amt)}</span></li>`;
+  }).join('') : '<li class="muted">아직 내역이 없어요. 움직이고 크레딧을 받아 보세요!</li>';
+}
+
+/* ================== 📍 시설 방문 크레딧 ================== */
+let locating = false, locTry = 0;
+function distM(a, b, c, d) { // 두 위치 사이 거리 (m)
+  const R = 6371000, toR = x => x * Math.PI / 180, dLat = toR(c - a), dLng = toR(d - b);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(toR(a)) * Math.cos(toR(c)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+const fmtDist = m => m < 1000 ? `${Math.round(m / 10) * 10}m` : `${(m / 1000).toFixed(1)}km`;
+const todayVisits = () => { const d = day(); return d.visits || (d.visits = []); };
+function checkIn() {
+  if (locating) return;
+  const v = todayVisits();
+  if (v.length >= VISIT_MAX) { visitMsg(`오늘은 ${VISIT_MAX}곳 방문 크레딧을 모두 받았어요. 내일 또 들러 주세요`); return; }
+  locating = true; renderVisits(); visitMsg('위치를 찾고 있어요… 잠시만 기다려 주세요 (최대 15초)');
+  const myTry = ++locTry;
+  setTimeout(() => { if (locating && locTry === myTry) onLocated({ error: 'timeout' }); }, 25000); // 응답이 안 오면 25초 뒤 풀어요
+  if (bgPost('locate')) return; // 휴대폰 앱: 안드로이드가 위치를 찾아 onLocated로 알려줘요
+  if (!navigator.geolocation) return onLocated({ error: 'none' });
+  navigator.geolocation.getCurrentPosition(
+    p => onLocated({ lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy, mock: false, age: 0 }),
+    e => onLocated({ error: e.code === 1 ? 'denied' : 'timeout' }),
+    { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+}
+const LOC_ERR = {
+  denied: '위치 허용이 필요해요. 다시 누르고 "앱 사용 중에만 허용"을 눌러 주세요',
+  off: '휴대폰 위치(GPS)가 꺼져 있어요. 화면 위를 내려서 "위치"를 켜 주세요',
+  timeout: '위치를 찾지 못했어요. 건물 입구나 창가에서 다시 눌러 주세요',
+  busy: '위치를 찾는 중이에요. 잠시만 기다려 주세요',
+  none: '이 기기에서는 위치를 확인할 수 없어요',
+};
+window.onLocated = r => {
+  locating = false;
+  if (!S) return;
+  if (typeof r === 'string') try { r = JSON.parse(r); } catch (e) { r = { error: 'timeout' }; }
+  if (!r || r.error) { visitMsg('' + (LOC_ERR[r && r.error] || LOC_ERR.timeout)); speak(LOC_ERR[r && r.error] || LOC_ERR.timeout); return renderVisits(); }
+  if (r.mock) { visitMsg('가짜 위치 앱이 켜져 있어서 방문을 확인할 수 없어요'); return renderVisits(); }
+  if (r.acc > VISIT_ACC) { visitMsg(`위치가 정확하지 않아요 (오차 ${fmtDist(r.acc)}). 건물 밖이나 창가에서 다시 눌러 주세요`); return renderVisits(); }
+  const near = PLACES.map(p => ({ ...p, d: distM(r.lat, r.lng, p.lat, p.lng) })).sort((a, b) => a.d - b.d);
+  // 오차만큼은 봐줘요 (최대 50m)
+  const here = near.find(p => p.d - Math.min(r.acc || 0, 50) <= p.r);
+  if (!here) {
+    const n = near[0];
+    visitMsg(n ? `가까운 시설에 계시지 않아요. 가장 가까운 곳은 ${n.ic} ${n.n} (${fmtDist(n.d)})이에요` : '등록된 시설이 없어요');
+    return renderVisits();
+  }
+  const v = todayVisits();
+  if (v.some(x => x.id === here.id)) { visitMsg(`${here.ic} ${here.n}은 오늘 이미 방문 크레딧을 받았어요`); return renderVisits(); }
+  if (v.length >= VISIT_MAX) { visitMsg(`오늘은 ${VISIT_MAX}곳 방문 크레딧을 모두 받았어요`); return renderVisits(); }
+  v.push({ id: here.id, n: here.n, ic: here.ic, ts: Date.now(), d: Math.round(here.d), acc: Math.round(r.acc || 0) });
+  S.points += VISIT_P;
+  addLedger('visit', VISIT_P, `${here.n} 방문`);
+  save(); celebrate(VISIT_P);
+  visitMsg(`✅ ${here.ic} ${here.n} 방문을 확인했어요! ${VISIT_P}P를 드렸어요`);
+  speak(`${here.n} 방문을 확인했어요. ${VISIT_P}크레딧을 드렸어요`);
+  renderVisits(); if (cur === 'home') renderHome();
+};
+function visitMsg(t) { const e = $('visitMsg'); e.textContent = t; e.style.display = t ? 'block' : 'none'; }
+function renderVisits() {
+  const v = todayVisits();
+  $('visitP').textContent = VISIT_P; $('visitMax').textContent = VISIT_MAX;
+  $('visitBtn').disabled = locating;
+  $('visitBtn').textContent = locating ? '위치 찾는 중…' : v.length >= VISIT_MAX ? '오늘 방문 크레딧을 다 받았어요' : '여기 왔어요';
+  $('visitList').innerHTML = v.map(x => `<li><span>${x.ic} ${x.n}<div class="muted">${whenText(x.ts)}</div></span><b class="plus">+${VISIT_P}P</b></li>`).join('');
+}
+
+/* ================== 가게 (예시 데이터) ================== */
+const SHOPS = [
+  { n: '햇살마트', c: '마트', ic: '🛒', a: '행복동 12-3', km: 0.3 },
+  { n: '우리동네 정육점', c: '마트', ic: '🥩', a: '행복동 시장길 8', km: 0.5 },
+  { n: '싱싱 과일가게', c: '마트', ic: '🍎', a: '행복동 시장길 15', km: 0.5 },
+  { n: '푸른약국', c: '약국', ic: '💊', a: '행복동 21', km: 0.4 },
+  { n: '건강한약국', c: '약국', ic: '💊', a: '사랑동 5-1', km: 1.2 },
+  { n: '할매손 국밥', c: '식당', ic: '🍲', a: '행복동 시장길 2', km: 0.6 },
+  { n: '정다운 칼국수', c: '식당', ic: '🍜', a: '사랑동 33', km: 1.0 },
+  { n: '사랑방 다방', c: '카페', ic: '☕', a: '행복동 40', km: 0.7 },
+  { n: '새벽빵집', c: '카페', ic: '🥐', a: '사랑동 9', km: 1.1 },
+  { n: '튼튼정형외과의원', c: '병원', ic: '🏥', a: '중앙로 101', km: 1.5 },
+  { n: '밝은안경원', c: '생활', ic: '👓', a: '중앙로 88', km: 1.4 },
+  { n: '고운미용실', c: '생활', ic: '💇', a: '행복동 17', km: 0.4 },
+];
+const CATS = ['전체', '마트', '식당', '약국', '카페', '병원', '생활'];
+let cat = '전체';
+let shopAll = false; // 처음엔 가까운 4곳만, '더 보기'나 찾기를 하면 모두
+function setCat(c) { cat = c; shopAll = true; renderShops(); }
+function renderShops() {
+  $('chips').innerHTML = CATS.map(c => `<button class="chip ${c === cat ? 'on' : ''}" onclick="setCat('${c}')">${c}</button>`).join('');
+  const q = $('shopQ').value.trim().replace(/\s/g, '');
+  const list = SHOPS.filter(s => (cat === '전체' || s.c === cat) && (!q || (s.n + s.a + s.c).replace(/\s/g, '').includes(q))).sort((a, b) => a.km - b.km);
+  const show = shopAll ? list : list.slice(0, 4);
+  $('shopMore').style.display = show.length < list.length ? 'flex' : 'none';
+  $('shopMore').textContent = `가게 더 보기 (${list.length - show.length}곳 더)`;
+  $('shopList').innerHTML = show.length ? show.map(s =>
+    `<div class="shop"><div class="top"><div class="ic">${s.ic}</div><div><b>${s.n} <span class="tag">${s.c}</span></b><span class="muted">${s.a} · 걸어서 약 ${Math.max(1, Math.round(s.km * 15))}분</span></div></div>
+     <a class="btn ghost block" href="https://map.naver.com/p/search/${encodeURIComponent(s.n + ' ' + s.a)}" target="_blank" rel="noopener" onclick="if (native('LinkChannel')) { openExternal(this.href); return false; }">길찾기</a></div>`).join('')
+    : '<p class="muted" style="text-align:center">찾는 가게가 없어요</p>';
+}
+
+/* ================== 설정 ================== */
+function opts(id, key, list) {
+  $(id).innerHTML = list.map(([v, label], i) =>
+    `<button class="${S.settings[key] === v ? 'on' : ''}" onclick="setSetting('${key}', ${i}, '${id}')">${label}</button>`).join('');
+  OPTS[id] = list;
+}
+const OPTS = {};
+function setSetting(key, i, id) {
+  S.settings[key] = OPTS[id][i][0]; save();
+  if (key === 'notify' && S.settings.notify) askNotifyPermission();
+  if (key === 'voice' && S.settings.voice) speak('소리로 읽어드릴게요');
+  if (key === 'nudge') nudged = false;
+  if (key === 'safety' && S.settings.safety) { S.settings.safety = false; save(); enableSafety(); }
+  if (['sens', 'notify', 'nudge', 'alarmsOn', 'safety'].includes(key)) syncNative();
+  applyFont(); renderSettings();
+}
+function applyFont() {
+  document.body.classList.toggle('fs-big', S.settings.fs === 'big');
+  document.body.classList.toggle('fs-huge', S.settings.fs === 'huge');
+  const dark = S.settings.theme === 'dark';
+  document.body.classList.toggle('dark', dark);
+  document.querySelector('meta[name=theme-color]').content = dark ? '#121110' : '#f7f4ec';
+}
+function renderSettings() {
+  opts('fsOpts', 'fs', [['mid', '보통'], ['big', '크게'], ['huge', '아주 크게']]);
+  opts('themeOpts', 'theme', [['light', '밝게 (추천)'], ['dark', '어둡게']]);
+  opts('voiceOpts', 'voice', [[true, '켜기'], [false, '끄기']]);
+  opts('sensOpts', 'sens', [['low', '둔감'], ['mid', '보통'], ['high', '예민']]);
+  opts('notifyOpts', 'notify', [[true, '켜기'], [false, '끄기']]);
+  opts('nudgeOpts', 'nudge', [[0, '안 함'], [30, '30분'], [60, '1시간']]);
+  opts('goalOpts', 'goalStand', [[3, '3번'], [5, '5번'], [8, '8번']]);
+  opts('standModeOpts', 'standMode', STAND_MODES.map(m => [m.v, m.l]));
+  opts('alarmsOnOpts', 'alarmsOn', [[true, '켜기'], [false, '끄기']]);
+  opts('safetyOpts', 'safety', [[true, '켜기'], [false, '끄기']]);
+  renderSchedule(); renderBgRows(); renderSafety(); bgPost('status');
+  $('reportLast').textContent = S.reportAt ? `마지막으로 보낸 때: ${whenText(S.reportAt)}` : '';
+  $('guardian').value = S.settings.guardian || '';
+  $('myPhone').textContent = maskPhone(currentPhone());
+}
+function resetAll() {
+  ask('기록을 모두 지울까요?', '움직임 기록과 크레딧, 운동 티켓이 모두 지워지고 되돌릴 수 없어요.', '모두 지우기', () => {
+    const keep = S.settings; S = blank(); S.settings = keep; S.onboarded = true; save();
+    toast('기록을 모두 지웠어요'); go('home');
+  });
+}
+
+/* ================== 📤 운영팀에 기록 보내기 (사용자) ==================
+   형식: 첫 줄 "[Seniup 기록] v1 id=익명번호 mode=방법", 다음 줄부터 날짜마다
+         "YYMMDD HHMM:0 HHMM:1:반응초:감지방법 ... m움직인분 st걸음"  (0 = 알림 받았지만 안 일어남, 1 = 일어남) */
+const EDITOR_PHONE = '01042447459';   // 편집자(운영팀) 번호 — 이 번호로 로그인하면 데이터 화면만 보여요
+const REPORT_TAG = '[Seniup 기록]';
+const REPORT_RE = /\[(?:Seniup|Wakenior) 기록\]/; // 예전 이름(Wakenior)으로 온 문자도 읽어요
+function anonId() {
+  if (!S.anon) { const a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; S.anon = Array.from(crypto.getRandomValues(new Uint8Array(6)), x => a[x % a.length]).join(''); save(); }
+  return S.anon;
+}
+function reportBody(days = 14) {
+  const lines = [`${REPORT_TAG} v1 id=${anonId()} mode=${S.settings.standMode}`];
+  for (let i = days - 1; i >= 0; i--) {
+    const t = new Date(); t.setDate(t.getDate() - i);
+    const k = dkey(t), d = S.days[k];
+    if (!d || ((!d.ads || !Object.keys(d.ads).length) && !(d.visits || []).length)) continue;
+    const slots = Object.entries(d.ads || {}).filter(([sl]) => sl.length === 5).sort().map(([sl, a]) => sl.replace(':', '') + ':' + (a.stood ? `1:${a.lat ?? ''}:${a.how || ''}` : '0'));
+    lines.push([k.slice(2).replace(/-/g, ''), ...slots, `m${minutes(d)}`, `st${d.steps || 0}`, ...((d.visits || []).length ? [`v${d.visits.length}`] : [])].join(' '));
+  }
+  return lines.join('\n');
+}
+function sendReport() {
+  const body = reportBody();
+  if (body.split('\n').length < 2) { toast('아직 보낼 기록이 없어요. 광고 시간에 일어나 보시면 기록이 생겨요'); return; }
+  ask('운영팀에 기록을 보낼까요?', '문자 앱이 열리고 내용이 채워져 있어요. 보내기 버튼을 누르면 운영팀에 전달돼요. 이름·전화번호는 들어가지 않아요. (문자 요금이 들 수 있어요)', '문자 앱 열기', () => {
+    S.reportAt = Date.now(); save(); renderSettings();
+    openExternal(`sms:${EDITOR_PHONE}?body=${encodeURIComponent(body)}`);
+  });
+}
+
+/* ================== 📊 편집자 화면 (운영팀 전용) ================== */
+const ED_KEY = KEY + '.editor';
+let ED = null, edRange = 7;
+function edLoad() { try { ED = JSON.parse(store.getItem(ED_KEY) || 'null') || { users: {} }; } catch (e) { ED = { users: {} }; } }
+function edSave() { try { store.setItem(ED_KEY, JSON.stringify(ED)); } catch (e) {} }
+// 문자 내용 → 기록 (같은 사람·같은 날짜는 새 것으로 덮어써요)
+function edParse(text) {
+  let n = 0;
+  const blocks = String(text || '').split(REPORT_RE).slice(1);
+  for (const blk of blocks) {
+    const lines = blk.trim().replace(/\s+(\d{6})\s/g, '\n$1 ').split(/\r?\n/); // 줄바꿈이 공백으로 바뀌어 와도 날짜(6자리)마다 나눠요
+    const head = lines.shift() || '', id = (head.match(/id=([A-Z0-9]+)/) || [])[1];
+    if (!id) continue;
+    const u = ED.users[id] || (ED.users[id] = { mode: 'normal', days: {}, src: '문자' });
+    u.mode = (head.match(/mode=(\w+)/) || [])[1] || u.mode; u.got = Date.now();
+    for (const ln of lines) {
+      const m = ln.trim().match(/^(\d{6})\s+(.*)$/); if (!m) continue;
+      const dk = `20${m[1].slice(0, 2)}-${m[1].slice(2, 4)}-${m[1].slice(4, 6)}`, day = { ads: {}, m: 0, st: 0, v: 0 };
+      for (const tok of m[2].split(/\s+/)) {
+        let x;
+        if ((x = tok.match(/^(\d{2})(\d{2}):([01])(?::(\d*):(\w*))?$/))) day.ads[`${x[1]}:${x[2]}`] = x[3] === '1' ? { s: 1, lat: x[4] === '' || x[4] == null ? null : +x[4], how: x[5] || '' } : { s: 0 };
+        else if ((x = tok.match(/^m(\d+)$/))) day.m = +x[1];
+        else if ((x = tok.match(/^st(\d+)$/))) day.st = +x[1];
+        else if ((x = tok.match(/^v(\d+)$/))) day.v = +x[1];
+      }
+      u.days[dk] = day; n++;
+    }
+  }
+  if (n) ED.lastImport = Date.now();
+  edSave();
+  return n;
+}
+// 이 휴대폰에 로그인했던 어르신 계정의 기록도 같이 보여줘요
+function edLocalUsers() {
+  const out = {};
+  let keys = [];
+  try { keys = Object.keys(localStorage).filter(k => k.startsWith(KEY + ':') && !k.endsWith(':' + EDITOR_PHONE)); } catch (e) {}
+  for (const k of keys) {
+    try {
+      const u = JSON.parse(localStorage.getItem(k)), id = u.anon || ('기기-' + k.slice(-4)), days = {};
+      for (const [dk, d] of Object.entries(u.days || {})) {
+        if ((!d.ads || !Object.keys(d.ads).length) && !(d.visits || []).length) continue;
+        const ads = {};
+        for (const [t, a] of Object.entries(d.ads || {})) ads[t] = a.stood ? { s: 1, lat: a.lat ?? null, how: a.how || '' } : { s: 0 };
+        days[dk] = { ads, m: Math.floor((d.sec || []).reduce((x, y) => x + y, 0) / 60), st: d.steps || 0, v: (d.visits || []).length };
+      }
+      if (Object.keys(days).length) out[id] = { mode: (u.settings || {}).standMode || 'normal', days, src: '이 기기' };
+    } catch (e) {}
+  }
+  return out;
+}
+function edAll() { return Object.assign({}, ED.users, edLocalUsers()); }
+const dAgo = n => { const t = new Date(); t.setDate(t.getDate() - n); return dkey(t); };
+// 기간 [from, to] 의 날짜별 기록
+function edDaysIn(range = edRange, back = 0) {
+  const from = range ? dAgo(range * (back + 1) - 1) : '0000', to = range && back ? dAgo(range * back) : '9999';
+  const out = [];
+  for (const [id, u] of Object.entries(edAll()))
+    for (const [dk, d] of Object.entries(u.days)) if (dk >= from && dk <= to) out.push({ id, mode: u.mode, src: u.src, dk, d });
+  return out;
+}
+function edRows(range = edRange, back = 0) { // 광고 1회 = 1줄
+  const rows = [];
+  for (const { id, mode, src, dk, d } of edDaysIn(range, back))
+    for (const [t, a] of Object.entries(d.ads || {})) rows.push({ id, mode, src, dk, t, ...a, dm: d.m || 0, dst: d.st || 0, dv: d.v || 0 });
+  return rows;
+}
+const MODE_NAME = { normal: '보통', cane: '지팡이', sit: '앉아서' };
+function edLastDay(u) { return Object.keys(u.days).sort().pop() || ''; }
+function daysSince(dk) { return dk ? Math.round((new Date(dkey(new Date())) - new Date(dk)) / 864e5) : 999; }
+let edSort = 'rate';
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const avg = a => a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : null;
+const medOf = a => { if (!a.length) return null; const v = a.slice().sort((x, y) => x - y), h = v.length >> 1; return v.length % 2 ? v[h] : Math.round((v[h - 1] + v[h]) / 2); };
+function renderEditor() {
+  edLoad();
+  const all = edAll(), rows = edRows(), stood = rows.filter(r => r.s), lats = stood.map(r => r.lat).filter(x => x != null);
+  const ids = [...new Set(rows.map(r => r.id))];
+  const local = Object.keys(edLocalUsers()), smsOnly = Object.keys(ED.users).filter(id => !local.includes(id));
+  $('edSrc').textContent = `어르신 ${Object.keys(all).length}명 · 문자로 받음 ${smsOnly.length}명 · 이 휴대폰 계정 ${local.length}명`;
+  $('edLast').textContent = ED.lastImport ? `마지막으로 가져온 때: ${whenText(ED.lastImport)}` : '아직 가져온 기록이 없어요. 위 버튼으로 문자를 가져와 주세요';
+  $('edRange').innerHTML = [[7, '최근 7일'], [30, '최근 30일'], [0, '전체']].map(([v, l]) => `<button class="${edRange === v ? 'on' : ''}" onclick="edRange=${v};renderEditor()">${l}</button>`).join('');
+  // 한눈에 보기 + 지난 기간과 비교
+  const visits = edDaysIn().reduce((a, x) => a + (x.d.v || 0), 0);
+  const stat = r => { const s1 = r.filter(x => x.s), l = s1.map(x => x.lat).filter(x => x != null);
+    return { n: new Set(r.map(x => x.id)).size, ex: r.length, st: s1.length, rate: pct(s1.length, r.length), lat: l.length ? medOf(l) : null }; };
+  const now = stat(rows), prev = edRange ? stat(edRows(edRange, 1)) : null;
+  const chg = (a, b, unit, lowGood) => { if (!prev || b == null || a == null || !prev.ex) return ''; const d = a - b; if (!d) return ' <span class="muted" style="font-size:.7em">→</span>';
+    const good = lowGood ? d < 0 : d > 0; return ` <span class="${good ? 'up' : 'down'}">${d > 0 ? '▲' : '▼'}${Math.abs(d)}${unit}</span>`; };
+  $('edCmpNote').textContent = prev ? (prev.ex ? `▲▼ = 바로 앞 ${edRange}일과 비교 (초록 = 좋아짐)` : `바로 앞 ${edRange}일 기록이 없어서 비교할 수 없어요`) : '';
+  $('edKpi').innerHTML = [
+    ['참여 어르신', now.n + '명' + chg(now.n, prev && prev.n, '')], ['광고 노출', fmt(now.ex) + '회' + chg(now.ex, prev && prev.ex, '')],
+    ['일어남', fmt(now.st) + '회' + chg(now.st, prev && prev.st, '')], ['참여율', now.rate + '%' + chg(now.rate, prev && prev.rate, '%p')],
+    ['반응 중앙값', now.lat != null ? now.lat + '초' + chg(now.lat, prev && prev.lat, '초', true) : '-'], ['평균 반응', lats.length ? avg(lats) + '초' : '-'],
+    ['시설 방문', visits + '번'], ['어르신 1명당 하루 일어남', (() => { const ud = new Set(edDaysIn().filter(x => Object.keys(x.d.ads || {}).length).map(x => x.id + x.dk)).size; return ud ? (now.st / ud).toFixed(1) + '번' : '-'; })()],
+  ].map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('');
+  // 살펴볼 어르신
+  const watch = Object.entries(all).map(([id, u]) => { const r = rows.filter(x => x.id === id), last = edLastDay(u), gap = daysSince(last);
+    const why = []; if (gap >= 7) why.push(`${gap}일째 기록 없음`); if (r.length >= 5 && pct(r.filter(x => x.s).length, r.length) < 30) why.push(`참여율 ${pct(r.filter(x => x.s).length, r.length)}%`);
+    return { id, why }; }).filter(x => x.why.length);
+  $('edWatchCard').style.display = watch.length ? 'block' : 'none';
+  $('edWatch').innerHTML = watch.map(w => `<li onclick="edOpenUser('${w.id}')" style="cursor:pointer"><span><b>${w.id}</b> · ${MODE_NAME[all[w.id].mode] || ''}</span><b class="minus">${w.why.join(' · ')} ›</b></li>`).join('');
+  // 광고 회차별
+  const slots = [...new Set([...ADS.map(a => a.t), ...rows.map(r => r.t)])].sort();
+  $('edSlots').innerHTML = '<tr><th>광고</th><th>노출</th><th>일어남</th><th>참여율</th><th>반응</th></tr>' + slots.map(t => {
+    const r = rows.filter(x => x.t === t), s1 = r.filter(x => x.s), l = s1.map(x => x.lat).filter(x => x != null), p = pct(s1.length, r.length);
+    const ad = ADS.find(a => a.t === t);
+    return `<tr><td><b>${t}</b><br><small class="muted">${ad ? ad.n : '(지금 시간표에 없음)'}</small></td><td>${r.length}</td><td>${s1.length}</td><td><span class="pbar" style="width:${p * 0.3}px"></span>${p}%</td><td>${l.length ? medOf(l) + '초' : '-'}</td></tr>`;
+  }).join('');
+  // 날짜별 (기간 전체를 보여줘요. '전체'는 최근 30일)
+  const nd = edRange || 30, days = []; for (let i = nd - 1; i >= 0; i--) days.push(dAgo(i));
+  $('edDays').classList.toggle('many', nd > 14);
+  $('edDaysNote').textContent = `${nd}일 · 막대 위 숫자 = 참여율, 아래 = 날짜` + (nd > 14 ? ' · 옆으로 밀어서 봐요' : '');
+  $('edDays').innerHTML = days.map(k => { const r = rows.filter(x => x.dk === k), p = pct(r.filter(x => x.s).length, r.length), dd = +k.slice(8);
+    return `<div title="${k} 노출 ${r.length} · 일어남 ${r.filter(x => x.s).length}"><small>${r.length ? p : ''}</small><i style="height:${r.length ? Math.max(3, p) : 0}%"></i><span>${nd <= 14 || dd === 1 || dd % 5 === 0 ? dd : ''}</span></div>`; }).join('');
+  // 방법별
+  $('edModes').innerHTML = '<tr><th>방법</th><th>어르신</th><th>노출</th><th>참여율</th><th>반응</th></tr>' + ['normal', 'cane', 'sit'].map(m => {
+    const r = rows.filter(x => x.mode === m), st = stat(r); return `<tr><td>${MODE_NAME[m]}</td><td>${st.n}명</td><td>${st.ex}</td><td>${st.rate}%</td><td>${st.lat != null ? st.lat + '초' : '-'}</td></tr>`; }).join('');
+  // 반응 시간 분포
+  const bins = [[0, 30, '30초 안'], [30, 60, '30초~1분'], [60, 120, '1~2분'], [120, 99999, '2분 넘게']];
+  $('edLat').innerHTML = '<tr><th>걸린 시간</th><th>횟수</th><th>비율</th></tr>' + bins.map(([a, b, l]) => { const c = lats.filter(x => x >= a && x < b).length;
+    return `<tr><td>${l}</td><td>${c}</td><td><span class="pbar" style="width:${pct(c, lats.length) * 0.5}px"></span>${pct(c, lats.length)}%</td></tr>`; }).join('');
+  // 감지 방법
+  const hows = {}; stood.forEach(r => { hows[r.how || '?'] = (hows[r.how || '?'] || 0) + 1; });
+  $('edHow').innerHTML = '<tr><th>감지 방법</th><th>횟수</th><th>비율</th></tr>' + (Object.entries(hows).sort((a, b) => b[1] - a[1]).map(([h, c]) =>
+    `<tr><td>${HOW[h] || h}</td><td>${c}</td><td>${pct(c, stood.length)}%</td></tr>`).join('') || '<tr><td colspan="3" class="muted">아직 없어요</td></tr>');
+  // 어르신별 (정렬)
+  const us = ids.map(id => { const r = rows.filter(x => x.id === id), s1 = r.filter(x => x.s).length; return { id, ex: r.length, st: s1, rate: pct(s1, r.length), last: edLastDay(all[id]) }; });
+  const key = { id: (a, b) => a.id.localeCompare(b.id), ex: (a, b) => b.ex - a.ex, st: (a, b) => b.st - a.st, rate: (a, b) => b.rate - a.rate }[edSort];
+  us.sort(key);
+  const th = (k, l) => `<th onclick="edSort='${k}';renderEditor()">${l}${edSort === k ? ' ▾' : ''}</th>`;
+  $('edUsers').innerHTML = `<tr>${th('id', '익명 번호')}<th>방법</th>${th('ex', '노출')}${th('st', '일어남')}${th('rate', '참여율')}</tr>` + us.map(u =>
+    `<tr onclick="edOpenUser('${u.id}')"><td><b>${u.id}</b><br><small class="muted">${all[u.id].src} · ${u.last.slice(5).replace('-', '/')}</small></td><td>${MODE_NAME[all[u.id].mode] || all[u.id].mode}</td><td>${u.ex}</td><td>${u.st}</td><td>${u.rate}%</td></tr>`).join('')
+    || '<tr><td colspan="5" class="muted">이 기간에 기록이 없어요. 어르신들이 \'운영팀에 기록 보내기\'를 누르면 문자로 와요.</td></tr>';
+  $('edInbox').style.display = native('BgChannel') ? 'flex' : 'none';
+  $('edPhone').textContent = fmtPhone(EDITOR_PHONE);
+}
+// 어르신 한 분: 날짜별 기록
+function edOpenUser(id) {
+  const u = edAll()[id]; if (!u) return;
+  const ds = Object.entries(u.days).sort((a, b) => b[0].localeCompare(a[0]));
+  const ex = ds.reduce((a, [, d]) => a + Object.keys(d.ads || {}).length, 0), st = ds.reduce((a, [, d]) => a + Object.values(d.ads || {}).filter(x => x.s).length, 0);
+  $('edUserTitle').textContent = `${id} · ${MODE_NAME[u.mode] || u.mode}`;
+  $('edUserSub').textContent = `${u.src}${u.got ? ' · 받은 때 ' + whenText(u.got) : ''} · 전체 ${ex}번 중 ${st}번 일어남 (${pct(st, ex)}%)`;
+  $('edUserDays').innerHTML = '<tr><th>날짜</th><th>일어남</th><th>반응</th><th>움직임</th><th>방문</th></tr>' + ds.map(([dk, d]) => {
+    const a = Object.values(d.ads || {}), s1 = a.filter(x => x.s), l = s1.map(x => x.lat).filter(x => x != null);
+    return `<tr><td>${+dk.slice(5, 7)}/${+dk.slice(8)}</td><td>${s1.length}/${a.length}</td><td>${l.length ? medOf(l) + '초' : '-'}</td><td>${d.m || 0}분</td><td>${d.v || 0}</td></tr>`; }).join('');
+  const del = $('edUserDel'), sms = !!ED.users[id] && u.src === '문자';
+  del.style.display = sms ? 'flex' : 'none';
+  del.onclick = () => ask(`${id}의 기록을 지울까요?`, '문자로 가져온 이 분의 기록만 지워요. 다시 가져오면 돌아와요.', '지우기', () => { delete ED.users[id]; edSave(); closeModal('edUserModal'); renderEditor(); toast('지웠어요'); });
+  $('edUserModal').classList.add('show');
+}
+function edTogglePaste() { const b = $('edPasteBox'); b.style.display = b.style.display === 'none' ? 'flex' : 'none'; if (b.style.display !== 'none') $('edPaste').focus(); }
+// 방송사·팀에 보낼 요약 글
+function edSummary() {
+  const rows = edRows(), s1 = rows.filter(r => r.s), l = s1.map(r => r.lat).filter(x => x != null), ids = new Set(rows.map(r => r.id));
+  const label = edRange ? `최근 ${edRange}일 (${dAgo(edRange - 1).slice(5).replace('-', '/')}~${dAgo(0).slice(5).replace('-', '/')})` : '전체 기간';
+  const slots = [...new Set(rows.map(r => r.t))].sort().map(t => { const r = rows.filter(x => x.t === t), a = ADS.find(x => x.t === t);
+    return `- ${t} ${a ? a.n : ''}: 노출 ${r.length} · 일어남 ${r.filter(x => x.s).length} (${pct(r.filter(x => x.s).length, r.length)}%)`; });
+  return [`[Seniup 참여 요약] ${label}`, `참여 어르신 ${ids.size}명 · 광고 노출 ${rows.length}회 · 일어남 ${s1.length}회 · 참여율 ${pct(s1.length, rows.length)}%`,
+    `반응 시간 중앙값 ${l.length ? medOf(l) + '초' : '-'} · 30초 안에 일어남 ${pct(l.filter(x => x < 30).length, l.length)}%`, '', '광고 회차별', ...slots].join('\n');
+}
+function edShareSummary() {
+  const t = edSummary();
+  if (bgPost('share', { text: t, name: 'Seniup 요약' })) return;
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('요약을 복사했어요. 카톡·문자에 붙여넣어 보내세요', 5000), () => { $('edPasteBox').style.display = 'flex'; $('edPaste').value = t; toast('아래 칸의 요약을 길게 눌러 복사해 주세요', 5000); });
+}
+function edImportText(t) {
+  const n = edParse(t);
+  toast(n ? `${n}일치 기록을 가져왔어요` : '가져올 기록을 찾지 못했어요. "[Seniup 기록]"으로 시작하는 문자인지 확인해 주세요', 5000);
+  if (n) { $('edPaste').value = ''; $('edPasteBox').style.display = 'none'; renderEditor(); window.scrollTo(0, 0); }
+}
+function edReadInbox() { if (!bgPost('readReports')) toast('휴대폰 앱에서만 문자함을 읽을 수 있어요. 문자 내용을 붙여넣어 주세요'); else toast('문자함에서 기록을 찾고 있어요…'); }
+window.onReports = r => {
+  if (typeof r === 'string') try { r = JSON.parse(r); } catch (e) { r = { error: 'failed' }; }
+  if (!r || r.error) { toast(r && r.error === 'denied' ? '문자 읽기 허용이 필요해요. 다시 눌러서 허용해 주세요' : '문자함을 읽지 못했어요', 5000); return; }
+  const n = edParse(r.list.join('\n'));
+  toast(`문자 ${r.list.length}통에서 ${n}일치 기록을 가져왔어요`, 5000); renderEditor();
+};
+function edCsv() {
+  const rows = edRows(0);
+  const head = '익명번호,출처,일어나기방법,날짜,광고시각,광고이름,일어남(1/0),반응초,감지방법,그날움직인분,그날걸음,그날시설방문';
+  return [head, ...rows.sort((a, b) => (a.id + a.dk + a.t).localeCompare(b.id + b.dk + b.t)).map(r =>
+    [r.id, r.src, MODE_NAME[r.mode] || r.mode, r.dk, r.t, (ADS.find(a => a.t === r.t) || {}).n || '', r.s, r.lat ?? '', HOW[r.how] || r.how || '', r.dm, r.dst, r.dv].join(','))].join('\n');
+}
+function edExport() {
+  const csv = edCsv(), name = `seniup_${todayKey()}.csv`; renderEditor();
+  if (bgPost('share', { text: csv, name })) return;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv' })); a.download = name; a.click();
+}
+function edClear() { ask('가져온 기록을 지울까요?', '문자로 가져온 기록이 모두 지워져요. 이 기기 계정의 기록은 그대로예요.', '지우기', () => { ED = { users: {} }; edSave(); renderEditor(); toast('지웠어요'); }); }
+function enterEditor() {
+  stopSensing(); syncNative(true); // 편집자 휴대폰에서는 알람·감지를 하지 않아요
+  document.body.classList.remove('locked'); document.body.classList.add('editor');
+  userKey = `${KEY}:${EDITOR_PHONE}`; // 편집자는 어르신 기록 칸을 쓰지 않아요
+  S = Object.assign(blank(), { onboarded: true }); applyFont();
+  cur = 'editor'; document.querySelectorAll('.screen').forEach(e => e.classList.toggle('active', e.id === 's-editor'));
+  $('title').innerHTML = 'Seniup 데이터';
+  renderEditor(); window.scrollTo(0, 0);
+}
+function edLogout() {
+  ask('로그아웃 할까요?', '가져온 기록은 이 휴대폰에 그대로 남아 있어요.', '로그아웃', () => {
+    store.removeItem(AUTH_KEY); S = null; cur = 'home'; document.body.classList.remove('editor');
+    document.querySelectorAll('.screen').forEach(e => e.classList.toggle('active', e.id === 's-home'));
+    showLogin();
+  });
+}
+
+/* ================== 🧍 안전하게 일어나기 (재활 기반 안내) ==================
+   근거: 노인 낙상 예방·기립 훈련에서 권하는 순서 (앉은 자리 앞쪽으로 발 뒤로 당기기 상체 앞으로 숙이며 팔걸이 밀기 선 뒤 잠깐 멈춤)
+   기립성 저혈압(일어날 때 어지러움)은 어르신에게 흔해서, 일어난 뒤 몇 초 숨 고르기와 어지러우면 앉기를 꼭 안내해요.
+   보행기는 일어날 때 잡고 당기면 넘어질 수 있어 '팔걸이를 밀고 일어난 뒤 잡기'로 안내해요. */
+const STAND_MODES = [
+  { v: 'normal', l: '보통', pic: '🧍', t: '광고 시간이에요! 일어나 볼까요?', steps: [
+    '의자 <b>앞쪽으로</b> 엉덩이를 옮겨 앉아요.',
+    '두 발을 <b>어깨너비</b>로 벌리고, 무릎보다 살짝 뒤로 당겨요.',
+    '한 손에 휴대폰을 쥐고, 다른 손으로 <b>팔걸이나 무릎을 짚어요.</b>',
+    '고개를 들고 상체를 앞으로 숙이며 <b>"하나, 둘, 셋"</b>에 천천히 일어나요.',
+    '일어나서 <b>3초 동안 숨을 고르고</b>, 괜찮으면 몇 걸음 걸어 보세요.'] },
+  { v: 'cane', l: '지팡이·보행기', pic: '🦯', t: '광고 시간이에요! 천천히 일어나 볼까요?', steps: [
+    '지팡이·보행기를 <b>몸 앞 손이 닿는 곳</b>에 두고, 보행기는 바퀴 잠금을 확인해요.',
+    '의자 앞쪽으로 엉덩이를 옮기고, 발을 살짝 뒤로 당겨요.',
+    '<b>두 손으로 팔걸이를 밀면서</b> 일어나요. 보행기를 잡고 당기며 일어나면 넘어질 수 있어요.',
+    '완전히 선 다음에 지팡이·보행기를 잡아요.',
+    '<b>3초 동안 숨을 고른 뒤</b> 천천히 몇 걸음 걸어요.'] },
+  { v: 'sit', l: '앉아서만', pic: '🪑', t: '광고 시간이에요! 앉은 채로 움직여 볼까요?', steps: [
+    '휴대폰을 <b>손에 꼭 쥐어 주세요</b> (그래야 움직임이 잡혀요).',
+    '휴대폰을 쥔 채 두 팔을 머리 위로 천천히 올렸다 내리기를 <b>5번</b> 해요.',
+    '발뒤꿈치를 들었다 내리기를 <b>10번</b> 해요.',
+    '어깨를 앞뒤로 <b>5번씩</b> 돌려요.',
+    '광고 시간에 10초 넘게 움직이면 <b>참여로 쳐서 크레딧</b>을 드려요.'] },
+];
+const standMode = () => STAND_MODES.find(m => m.v === S.settings.standMode) || STAND_MODES[0];
+function openStandGuide(b) {
+  if (!S) return;
+  const m = standMode();
+  $('standPic').textContent = m.pic;
+  $('standTitle').textContent = b ? m.t : '안전하게 일어나는 법';
+  $('standSteps').innerHTML = m.steps.map(x => `<li>${x}</li>`).join('');
+  ['onbModal', 'askModal', 'exModal'].forEach(closeModal);
+  $('standModal').classList.add('show');
+  if (b) speak(`${m.t.replace('!', '.')} ${m.v === 'sit' ? '앉은 채로 발뒤꿈치와 팔을 움직여 보세요.' : '팔걸이를 짚고 천천히 일어나세요. 어지러우면 바로 앉으세요.'}`);
+}
+function speakGuide() { const m = standMode(); speak(m.steps.map((x, i) => `${i + 1}. ${x.replace(/<[^>]+>/g, '')}`).join(' ') + ' 어지러우면 바로 앉아서 쉬세요.', true); }
+
+/* ================== 처음 안내 ================== */
+const ONB = [
+  { pic: '📺', t: '광고 시간 = 일어나는 시간', p: 'TV에서 광고가 나오면 "일어나세요" 알림을 드려요. TV를 보실 때 휴대폰을 옆에 두기만 하면 돼요.' },
+  { pic: '🧍', t: '휴대폰 들고 일어나면 크레딧', p: '광고 시간에 휴대폰을 들고 일어나면 앱이 알아보고 하루 한 번 300크레딧을 드려요. "오늘 2번 일어나셨어요!"처럼 알려드려요.' },
+  { pic: '🛡️', t: '어떻게 일어나실 건가요?', p: '팔걸이를 짚고 천천히 일어나고, 어지러우면 바로 앉으세요. 편하신 방법을 골라 주세요. 나중에 설정에서 바꿀 수 있어요.', mode: true },
+  { pic: '🎟️', t: '운동 수업으로 돌려받아요', p: '1만 크레딧은 운동 티켓 1장이 돼요. 티켓 10장이 모이면 운동재활학과 학생들이 찾아가 1시간 단체 운동 수업을 해 드려요.' },
+  { pic: '<b>가</b><span style="font-size:.55em">가</span>', t: '글씨 크기를 골라 주세요', p: '나중에 설정에서 언제든 바꿀 수 있어요.', fs: true },
+];
+/* ================== 안전 안내 · 동의 (처음 한 번은 꼭 동의해야 시작) ================== */
+let safeRequired = false;
+function openSafety(required) {
+  safeRequired = !!required;
+  $('safeChk').checked = false; $('safeOk').disabled = true;
+  $('safeAgreeRow').style.display = required ? '' : 'none';
+  $('safeOk').style.display = required ? '' : 'none';
+  $('safeClose').style.display = required ? 'none' : '';
+  $('safeModal').querySelector('.modal').scrollTop = 0;
+  $('safeModal').classList.add('show');
+}
+function agreeSafety() {
+  if (!$('safeChk').checked) return;
+  S.safetyOk = Date.now(); save(); safeRequired = false; closeModal('safeModal');
+  if (!S.onboarded) openOnboarding();
+  else if (window.__native || IS_APP) beginLoop();
+}
+let onbI = 0;
+function openOnboarding() { onbI = 0; renderOnb(); $('onbModal').classList.add('show'); }
+function renderOnb() {
+  const s = ONB[onbI];
+  $('onbBody').innerHTML = `<div class="pic">${s.pic}</div><h3>${s.t}</h3><p>${s.p}</p>` +
+    (s.mode ? `<div class="stack" style="margin-bottom:18px">${STAND_MODES.map(m =>
+      `<button class="btn block ${S.settings.standMode === m.v ? '' : 'line'}" onclick="S.settings.standMode='${m.v}';save();syncNative();renderOnb()">${S.settings.standMode === m.v ? '' : ''}${m.pic} ${m.l}</button>`).join('')}</div>` : '') +
+    (s.fs ? `<div class="opts" style="margin-bottom:18px">${[['mid', '보통'], ['big', '크게'], ['huge', '아주 크게']].map(([v, l]) =>
+      `<button class="${S.settings.fs === v ? 'on' : ''}" onclick="S.settings.fs='${v}';applyFont();save();renderOnb()">${l}</button>`).join('')}</div>` : '');
+  $('onbDots').innerHTML = ONB.map((_, i) => `<i class="${i === onbI ? 'on' : ''}"></i>`).join('');
+  const last = onbI === ONB.length - 1;
+  $('onbBtns').innerHTML = (last
+    ? `<button class="btn block" onclick="finishOnb(true)">시작하기</button>`
+    : `<button class="btn block" onclick="onbI++;renderOnb()">다음</button>`) +
+    (onbI > 0 ? `<button class="btn block line" onclick="onbI--;renderOnb()">이전</button>` : `<button class="btn block line" onclick="finishOnb(false)">건너뛰기</button>`);
+}
+function finishOnb(start) {
+  S.onboarded = true; save(); closeModal('onbModal');
+  if (start && !sensing) startSensing();
+}
+
+/* ================== 로그인 ================== */
+const AUTH_KEY = 'checkmovie.auth';
+const CODE_TTL = 180, MAX_TRY = 5;
+let pending = { phone: '', code: '', exp: 0, tries: 0 }, codeTimer = null, smsT = null;
+
+const digits = v => (v || '').replace(/\D/g, '');
+const validPhone = d => /^01[016789]\d{7,8}$/.test(d);
+function fmtPhone(v) {
+  const d = digits(v).slice(0, 11);
+  if (d.length < 4) return d;
+  if (d.length < 8) return `${d.slice(0, 3)}-${d.slice(3)}`;
+  return `${d.slice(0, 3)}-${d.slice(3, d.length - 4)}-${d.slice(-4)}`;
+}
+function maskPhone(d) { return d ? `${d.slice(0, 3)}-****-${d.slice(-4)}` : ''; }
+function currentPhone() { try { return JSON.parse(store.getItem(AUTH_KEY) || 'null')?.phone || ''; } catch (e) { return ''; } }
+
+function onPhoneInput() {
+  if (sending) return;
+  const el = $('phoneIn'), d = digits(el.value);
+  el.value = fmtPhone(d);
+  $('phoneErr').textContent = d.length >= 10 && !validPhone(d) ? '휴대폰 번호를 다시 확인해 주세요 (010으로 시작)' : '';
+  $('sendBtn').disabled = !(validPhone(d) && $('agreeChk').checked);
+  $('sendBtn').textContent = validPhone(d) && !$('agreeChk').checked ? '위 동의에 체크해 주세요' : '인증번호 받기';
+}
+
+// 인증번호 보내기
+// · 안드로이드 앱(갤럭시 등): 이 휴대폰이 입력한 번호로 진짜 문자를 보내요 (MainActivity.kt)
+// · 브라우저로 열었을 때: 문자를 보낼 수 없어서 화면 위 '테스트용 문자'로 번호를 보여줘요
+const RESEND_WAIT = 30; // 다시 받기는 30초에 한 번
+const SMS_ERR = {
+  denied: '문자 보내기 권한이 꺼져 있어요. 다시 누르고 "허용"을 눌러 주세요. 창이 안 뜨면 휴대폰 설정 > 애플리케이션 > Seniup > 권한 > SMS를 허용해 주세요.',
+  failed: '문자를 보내지 못했어요. 휴대폰 신호와 유심, 문자 요금제를 확인하고 다시 해 주세요.',
+  no_sms: '이 기기는 문자를 보낼 수 없어요. 유심이 꽂힌 휴대폰에서 해 주세요.',
+  busy: '문자를 보내는 중이에요. 잠시만 기다려 주세요.',
+};
+let smsCallback = null, sending = false, lastSent = 0;
+window.onSmsResult = r => { const cb = smsCallback; smsCallback = null; if (cb) cb(r || { ok: false, error: 'failed' }); };
+function deliverCode(phone, code, done) {
+  const ch = native('SmsChannel');
+  if (ch) {
+    smsCallback = done;
+    ch.postMessage(JSON.stringify({ phone, text: `[Seniup] 인증번호는 ${code} 입니다. 다른 사람에게 알려주지 마세요.` }));
+    return;
+  }
+  $('smsCode').textContent = code;
+  const sms = $('sms'); sms.classList.add('show');
+  clearTimeout(smsT); smsT = setTimeout(() => sms.classList.remove('show'), 12000);
+  done({ ok: true, test: true });
+}
+function setSending(on, resend) {
+  sending = on;
+  if (resend) { if (on) $('codeErr').textContent = '문자를 보내는 중이에요…'; }
+  else if (on) { $('sendBtn').disabled = true; $('sendBtn').textContent = '문자를 보내는 중이에요…'; $('phoneErr').textContent = ''; }
+  else onPhoneInput();
+}
+function sendCode(resend = false) {
+  if (sending) return;
+  const d = resend ? pending.phone : digits($('phoneIn').value);
+  if (!validPhone(d)) { $('phoneErr').textContent = '휴대폰 번호를 다시 확인해 주세요'; return; }
+  if (!resend && !$('agreeChk').checked) return;
+  const wait = Math.ceil(RESEND_WAIT - (Date.now() - lastSent) / 1000);
+  if (resend && wait > 0) { $('codeErr').textContent = `${wait}초 뒤에 다시 받을 수 있어요. 문자함을 먼저 확인해 주세요.`; return; }
+  const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 10000).padStart(4, '0');
+  setSending(true, resend);
+  deliverCode(d, code, r => {
+    setSending(false, resend);
+    // 전송 결과를 못 받았을 땐 문자가 늦게 올 수 있으니 입력 화면으로 넘어가요
+    if (!r.ok && r.error !== 'timeout') {
+      const msg = SMS_ERR[r.error] || SMS_ERR.failed;
+      if (resend) $('codeErr').textContent = msg; else $('phoneErr').textContent = msg;
+      speak(msg);
+      return;
+    }
+    lastSent = Date.now();
+    pending = { phone: d, code, exp: Date.now() + CODE_TTL * 1000, tries: 0 };
+    $('stepPhone').style.display = 'none'; $('stepCode').style.display = 'block';
+    $('codePhone').textContent = fmtPhone(d);
+    $('codeIn').value = ''; onCodeInput();
+    $('codeErr').textContent = r.error === 'timeout' ? '문자가 조금 늦게 올 수 있어요. 문자함을 확인해 주세요.'
+      : resend ? '새 인증번호를 보냈어요. 가장 최근 문자의 번호를 넣어 주세요.' : '';
+    $('codeHint').textContent = r.test ? '테스트 화면이라 진짜 문자 대신 화면 위에 번호를 보여드려요.'
+      : '문자가 안 오면 30초 뒤에 "인증번호 다시 받기"를 눌러 주세요.';
+    clearInterval(codeTimer); codeTimer = setInterval(renderTimer, 1000); renderTimer();
+    setTimeout(() => $('codeIn').focus(), 100);
+  });
+}
+function renderTimer() {
+  const left = Math.max(0, Math.ceil((pending.exp - Date.now()) / 1000));
+  const t = $('codeTimer');
+  t.textContent = left ? `남은 시간 ${Math.floor(left / 60)}:${pad(left % 60)}` : '시간이 지났어요';
+  t.classList.toggle('low', left <= 30);
+  if (!left) { clearInterval(codeTimer); $('codeErr').textContent = '시간이 지났어요. "인증번호 다시 받기"를 눌러 주세요'; $('verifyBtn').disabled = true; }
+}
+function onCodeInput() {
+  const el = $('codeIn'); el.value = digits(el.value).slice(0, 4);
+  const v = el.value;
+  document.querySelectorAll('#otp .box').forEach((b, i) => { b.textContent = v[i] || ''; b.classList.toggle('cur', i === Math.min(v.length, 3)); });
+  $('otp').classList.remove('bad');
+  $('verifyBtn').disabled = v.length !== 4 || Date.now() > pending.exp;
+  if (v.length === 4 && Date.now() <= pending.exp) verifyCode(); // 4자리 다 넣으면 바로 확인
+}
+function fillFromSms() {
+  $('sms').classList.remove('show');
+  if ($('stepCode').style.display === 'none') return;
+  $('codeIn').value = $('smsCode').textContent; onCodeInput();
+}
+function verifyCode() {
+  const v = $('codeIn').value;
+  if (!pending.code || Date.now() > pending.exp) { renderTimer(); return; }
+  if (v !== pending.code) {
+    pending.tries++;
+    $('otp').classList.add('bad');
+    $('codeIn').value = ''; setTimeout(onCodeInput, 400);
+    if (pending.tries >= MAX_TRY) {
+      pending.code = ''; clearInterval(codeTimer);
+      $('codeErr').textContent = `${MAX_TRY}번 틀렸어요. "인증번호 다시 받기"를 눌러 주세요`;
+    } else $('codeErr').textContent = `인증번호가 맞지 않아요. 다시 넣어 주세요 (${pending.tries}/${MAX_TRY})`;
+    return;
+  }
+  clearInterval(codeTimer); $('sms').classList.remove('show');
+  store.setItem(AUTH_KEY, JSON.stringify({ phone: pending.phone, at: Date.now() }));
+  pending = { phone: '', code: '', exp: 0, tries: 0 };
+  enterApp(currentPhone(), true);
+}
+function backToPhone() {
+  if (sending) return;
+  clearInterval(codeTimer); pending.code = '';
+  $('stepCode').style.display = 'none'; $('stepPhone').style.display = 'block';
+  $('codeErr').textContent = ''; $('sms').classList.remove('show');
+  setTimeout(() => $('phoneIn').focus(), 100);
+}
+function showLogin() {
+  ['onbModal', 'askModal', 'exModal'].forEach(closeModal);
+  document.body.classList.add('locked');
+  document.body.classList.remove('fs-big', 'fs-huge', 'dark');
+  $('stepCode').style.display = 'none'; $('stepPhone').style.display = 'block';
+  $('phoneIn').value = ''; $('agreeChk').checked = false; onPhoneInput();
+  window.scrollTo(0, 0);
+}
+function logout() {
+  ask('로그아웃 할까요?', '기록과 크레딧은 이 휴대폰에 그대로 남아 있어요. 같은 번호로 다시 로그인하면 이어서 쓸 수 있어요.' +
+    (S.settings.safety ? ' 로그아웃하면 방송 알림과 가족 안부 문자도 멈춰요.' : ''), '로그아웃', () => {
+    stopSensing(); closeTv(); syncNative(true);
+    store.removeItem(AUTH_KEY); store.removeItem(KEY + '.autostart');
+    S = null; hist = []; cur = 'home';
+    document.querySelectorAll('.screen').forEach(e => e.classList.toggle('active', e.id === 's-home'));
+    showLogin();
+  });
+}
+function stopSensing() {
+  if (svc) bgPost('stop');
+  clearInterval(loopId); loopId = null; svc = false; sensing = false; samples = []; base = 0; secSteps = 0; liveLevel = 0; liveMoving = false;
+  window.removeEventListener('devicemotion', onDeviceMotion);
+}
+
+/* ================== 시작 ================== */
+function enterApp(phone, fresh = false) {
+  if (phone === EDITOR_PHONE) return enterEditor();
+  document.body.classList.remove('editor');
+  loadUser(phone);
+  syncNative();
+  document.body.classList.remove('locked');
+  applyFont();
+  cur = ''; go('home', false);
+  renderStatus();
+  if (fresh && S.onboarded) toast(`다시 만나서 반가워요! ${maskPhone(phone)} 번호로 로그인했어요`);
+  if (!S.safetyOk) openSafety(true);
+  else if (!S.onboarded) openOnboarding();
+  else if (window.__native || IS_APP) beginLoop();
+  // 안드로이드 브라우저처럼 권한 창이 필요 없는 기기에선 지난번처럼 자동으로 감지 다시 시작
+  else if (store.getItem(KEY + '.autostart') &&
+           !(typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function')) startSensing(true);
+}
+setInterval(() => { if (S && !sensing && cur === 'home') renderHome(); }, 60000);
+if (currentPhone()) enterApp(currentPhone()); else showLogin();
+</script>
+</body>
+</html>
